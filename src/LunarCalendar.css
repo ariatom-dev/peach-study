@@ -1,0 +1,76 @@
+/* Lunar Calendar. The calendar's logic and markup are shared with Cozy (drag to move, resize, import, categories...),
+   so this file only restyles it: a navy hand-drawn board like the Overview calendar card, paper-note event editor,
+   hand-drawn buttons. Everything is scoped to .look-lunar, so Cozy and Minimal are untouched. */
+.app-shell.look-lunar.look-lunar{--lc-hand-r:99px 90px 99px 80px/70px 60px 66px 60px}
+
+/* ---------- buttons everywhere in Lunar ---------- */
+.app-shell.look-lunar.look-lunar .outline-button,.app-shell.look-lunar.look-lunar .quiet-button{min-height:36px;padding:0 18px;border:2px solid var(--lc-ink);border-radius:var(--lc-hand-r);background:transparent;color:var(--lc-ink);font-family:var(--lunar-marker);font-size:18px;font-weight:400;cursor:pointer;transition:background .15s,rotate .15s}
+.app-shell.look-lunar.look-lunar .quiet-button{border-color:transparent}
+.app-shell.look-lunar.look-lunar .outline-button:hover,.app-shell.look-lunar.look-lunar .quiet-button:hover{background:rgba(172,180,214,.3);rotate:-1deg}
+.app-shell.look-lunar.look-lunar .outline-button.on-soft,.app-shell.look-lunar.look-lunar .outline-button[aria-pressed=true]{background:var(--lc-peri2);border-color:var(--lc-peri2);color:var(--lc-navy)}
+.app-shell.look-lunar.look-lunar .primary-button{min-height:38px;padding:0 22px;border:0;border-radius:var(--lc-hand-r);background:var(--lc-navy);color:var(--lc-cream);font-family:var(--lunar-marker);font-size:19px;font-weight:400;cursor:pointer;transition:rotate .15s}
+.app-shell.look-lunar.look-lunar .primary-button:hover:not(:disabled){rotate:-1deg}.app-shell.look-lunar.look-lunar .primary-button:disabled{opacity:.45}
+.app-shell.look-lunar:not(.light-mode).look-lunar .primary-button{background:var(--lc-peri);color:#22242f}
+.app-shell.look-lunar.look-lunar .icon-button{display:inline-grid;place-items:center;width:38px;height:38px;border:2px solid var(--lc-peri2);border-radius:50% 46% 52% 48%/48% 52% 46% 54%;background:transparent;color:var(--lc-ink);font-family:var(--lunar-marker);font-size:22px;line-height:1;cursor:pointer}
+.app-shell.look-lunar.look-lunar .icon-button:hover{background:rgba(172,180,214,.3);rotate:-6deg}
+
+/* ---------- header ---------- */
+.app-shell.look-lunar .calendar-page .cal-head{display:flex;flex-direction:column;gap:16px;margin-bottom:22px;background:none;border:0;box-shadow:none;padding:0}
+.app-shell.look-lunar .calendar-page .cal-head-top{display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:14px}
+.app-shell.look-lunar .calendar-page .cal-title{margin:0;position:relative;font-family:var(--lunar-marker);font-weight:400;font-size:clamp(36px,4.4vw,54px);line-height:1.05;color:var(--lc-ink);padding-bottom:22px}
+.app-shell.look-lunar .calendar-page .cal-title::after{content:"";position:absolute;left:0;bottom:0;width:190px;height:14px;background:url("data:image/svg+xml;utf8,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 200 14'%3E%3Cpath d='M3 8 C24 2 44 12 68 6 C92 1 112 11 136 6 C158 2 178 10 197 5' fill='none' stroke='%238993ba' stroke-width='3' stroke-linecap='round'/%3E%3C/svg%3E") no-repeat;background-size:100% 100%}
+.app-shell.look-lunar .calendar-page .cal-actions{display:flex;flex-wrap:wrap;gap:8px}
+.app-shell.look-lunar .calendar-page .cal-head-bar{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px}
+.app-shell.look-lunar .calendar-page .cal-nav{display:flex;align-items:center;gap:8px}
+.app-shell.look-lunar .calendar-page .calendar-view-switch{display:inline-flex;gap:2px;padding:3px;border:2px solid var(--lc-peri2);border-radius:99px 90px 99px 80px/70px 60px 66px 60px;background:transparent}
+.app-shell.look-lunar .calendar-page .calendar-view-switch button{min-height:30px;padding:0 16px;border:0;border-radius:99px;background:transparent;color:var(--lc-ink);font-family:var(--lunar-marker);font-size:18px;cursor:pointer}
+.app-shell.look-lunar .calendar-page .calendar-view-switch button.selected{background:var(--lc-navy);color:var(--lc-cream)}
+.app-shell.look-lunar:not(.light-mode) .calendar-page .calendar-view-switch button.selected{background:var(--lc-peri);color:#22242f}
+
+/* ---------- the board: navy cards with cream ink, like the Overview ---------- */
+.app-shell.look-lunar.look-lunar .calendar-page .panel.cal-big,.app-shell.look-lunar .calendar-page .cal-daylist,.app-shell.look-lunar .calendar-page .task-drawer{--ink:var(--lc-cream);--muted:var(--lc-dim);--line:rgba(255,244,227,.16);--surface:var(--lc-navy);--surface-2:rgba(172,180,214,.14);--accent-text:var(--lc-peri2);color:var(--lc-cream);background:var(--lc-navy);border:0;border-radius:22px 14px 24px 12px/14px 22px 12px 24px;box-shadow:6px 7px 0 rgba(172,180,214,.5);font-family:var(--lunar-font)}
+.app-shell.look-lunar .calendar-page .cal-daylist{margin-top:26px;padding:20px 24px;border-radius:14px 22px 12px 24px/22px 12px 24px 14px}
+.app-shell.look-lunar .calendar-page .cal-big{padding:18px}
+.app-shell.look-lunar .calendar-page .cdl-head{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:10px}
+.app-shell.look-lunar .calendar-page .cdl-head strong{font-family:var(--lunar-marker);font-weight:400;font-size:26px;color:var(--lc-cream)}
+.app-shell.look-lunar .calendar-page .cdl-head .outline-button,.app-shell.look-lunar .calendar-page .task-drawer .outline-button{border-color:var(--lc-cream);color:var(--lc-cream)}
+.app-shell.look-lunar .calendar-page .cdl-ev{border-radius:12px 9px 13px 8px/9px 13px 8px 12px;background:color-mix(in srgb,var(--k) 30%,var(--lc-navy));color:var(--lc-cream);border:0;font-family:var(--lunar-font);font-size:18px}
+.app-shell.look-lunar .calendar-page .cdl-empty,.app-shell.look-lunar .calendar-page .cal-daylist .muted{color:var(--lc-dim)}
+
+.app-shell.look-lunar .month-grid{gap:6px;background:none;border:0}
+.app-shell.look-lunar .weekday-label{font-family:var(--lunar-marker);font-size:17px;color:var(--lc-dim);background:none;border:0;text-transform:none;letter-spacing:.04em}
+.app-shell.look-lunar .calendar-cell{border:0;border-radius:14px 10px 15px 9px/10px 15px 9px 14px;background:rgba(255,244,227,.06);transition:background .15s,translate .15s}
+.app-shell.look-lunar .calendar-cell.outside{background:none}
+.app-shell.look-lunar .calendar-cell:hover{background:rgba(255,244,227,.13)}
+.app-shell.look-lunar .calendar-cell.selected-day{background:rgba(172,180,214,.22);outline:2px dashed var(--lc-peri2);outline-offset:-3px}
+.app-shell.look-lunar .calendar-cell.drop-over{background:rgba(172,180,214,.38)}
+.app-shell.look-lunar .calendar-day-number{font-family:var(--lunar-marker);font-size:18px;font-weight:400;color:var(--lc-cream)}
+.app-shell.look-lunar .calendar-cell.calendar-today .calendar-day-number{display:inline-grid;place-items:center;min-width:30px;height:30px;padding:0 4px;border-radius:52% 48% 50% 50%/48% 52% 48% 52%;background:var(--lc-cream);color:var(--lc-navy)}
+.app-shell.look-lunar .calendar-cell small{color:var(--lc-dim);font-family:var(--lunar-font)}
+.app-shell.look-lunar .cal-chip{border:0;border-radius:99px 90px 99px 80px/70px 60px 66px 60px;padding:2px 10px;background:color-mix(in srgb,var(--k) 38%,var(--lc-navy));color:var(--lc-cream);font-family:var(--lunar-font);font-size:15px;font-weight:400;box-shadow:inset 3px 0 0 var(--k)}
+
+.app-shell.look-lunar .tg-head,.app-shell.look-lunar .tg-body{border-color:rgba(255,244,227,.16)}
+.app-shell.look-lunar .tg-day{border-radius:12px 9px 13px 8px/9px 13px 8px 12px;font-family:var(--lunar-marker);color:var(--lc-cream);background:transparent}
+.app-shell.look-lunar .tg-day strong{font-family:var(--lunar-marker);font-weight:400;font-size:22px}
+.app-shell.look-lunar .tg-day.today strong{display:inline-grid;place-items:center;min-width:32px;height:32px;border-radius:52% 48% 50% 50%/48% 52% 48% 52%;background:var(--lc-cream);color:var(--lc-navy)}
+.app-shell.look-lunar .tg-hours div{font-family:var(--lunar-marker);font-size:14px;color:var(--lc-dim)}
+.app-shell.look-lunar .ev-block{border:0;border-radius:12px 9px 13px 8px/9px 13px 8px 12px;background:color-mix(in srgb,var(--k) 40%,var(--lc-navy));color:var(--lc-cream);box-shadow:inset 4px 0 0 var(--k);font-family:var(--lunar-font)}
+.app-shell.look-lunar .ev-block strong{font-family:var(--lunar-marker);font-weight:400;font-size:16px}
+.app-shell.look-lunar .now-line{background:var(--lc-peri2);height:2px}
+.app-shell.look-lunar .agenda-row{border-radius:14px 10px 15px 9px/10px 15px 9px 14px;border:0;background:rgba(255,244,227,.06);color:var(--lc-cream)}
+.app-shell.look-lunar .agenda-row.calendar-today{background:rgba(172,180,214,.22)}
+
+.app-shell.look-lunar .cal-legend{display:flex;flex-wrap:wrap;align-items:center;gap:10px;margin-top:22px;color:var(--lc-ink);font-family:var(--lunar-marker);font-size:17px}
+.app-shell.look-lunar .cal-legend>span{display:inline-flex;align-items:center;gap:8px}
+.app-shell.look-lunar .cal-legend>span::before{content:"";width:12px;height:12px;border-radius:50% 46% 52% 48%/48% 52% 46% 54%;background:var(--k)}
+.app-shell.look-lunar .cal-legend small{color:var(--lc-soft);font-family:var(--lunar-font)}
+
+/* ---------- event editor: a sticky paper note ---------- */
+.app-shell.look-lunar .event-drawer{--ink:#2e313a;--muted:#6b7094;--surface:#fffdf7;--surface-2:#f1f0f8;--line:rgba(46,49,58,.3);--accent-text:#4a5488;background:#fffdf7;color:#2e313a;border:2px solid #2e313a;border-radius:20px 0 0 22px/16px 0 0 20px;box-shadow:-6px 8px 0 rgba(137,147,186,.5);font-family:var(--lunar-font)}
+.app-shell.look-lunar .event-drawer h2{font-family:var(--lunar-marker);font-weight:400;font-size:28px;color:#2e313a}
+.app-shell.look-lunar .event-drawer label{font-family:var(--lunar-marker);font-size:17px;color:#6b7094;letter-spacing:.04em}
+.app-shell.look-lunar .event-drawer :is(input:not([type=checkbox]),textarea){border:2px solid #2e313a;border-radius:12px 9px 13px 8px/9px 13px 8px 12px;background:transparent;color:#2e313a;font-family:var(--lunar-font);font-size:17px}
+.app-shell.look-lunar .event-drawer .primary-button{background:#2e313a;color:#fff4e3}
+.app-shell.look-lunar .event-drawer .outline-button,.app-shell.look-lunar .event-drawer .quiet-button,.app-shell.look-lunar .event-drawer .icon-button{color:#2e313a;border-color:#2e313a}
+.app-shell.look-lunar .event-drawer .quiet-button{border-color:transparent}
+.app-shell.look-lunar .event-drawer .linked-box{border:2px dashed #8993ba;border-radius:12px;background:transparent}

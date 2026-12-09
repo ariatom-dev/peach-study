@@ -1,0 +1,170 @@
+@import url('https://fonts.googleapis.com/css2?family=Gochi+Hand&family=Patrick+Hand&display=swap');
+/* Lunar look: hand-drawn, light, calm. Palette sampled from the original sketch.
+   It sits on Cozy's component styles underneath (the shell carries look-cozy + look-lunar) but never edits them.
+   Everything is scoped to .look-lunar, so Cozy and Minimal are untouched. */
+
+/* ---------- palette (light is the default; dark is the toggle) ---------- */
+.app-shell.look-lunar.look-lunar.look-lunar{--lc-bg:#fff4e3;--lc-navy:#2e313a;--lc-peri:#8993ba;--lc-peri2:#acb4d6;--lc-pink:#fff4e3;--lc-dim:#c9cee6;--lc-cream:#fff4e3;--lc-track:#5f6678;--lc-ink:#2e313a;--lc-soft:#8993ba}
+.app-shell.look-lunar.look-lunar.look-lunar:not(.light-mode){--lc-bg:#22242f;--lc-navy:#3b4056;--lc-peri:#8993ba;--lc-peri2:#6f799f;--lc-pink:#fff4e3;--lc-dim:#c9cee6;--lc-cream:#fff4e3;--lc-track:#6b7390;--lc-ink:#fff4e3;--lc-soft:#acb4d6}
+.app-shell.look-lunar.look-lunar.accent-peach.light-mode{--accent:#8993ba;--accent-ink:#2e313a;--accent-text:#4a5488;--wash:#e8ebf6;--apricot:#acb4d6;--primary:#2e313a;--primary-ink:#fff4e3}
+.app-shell.look-lunar.look-lunar.accent-peach:not(.light-mode){--accent:#8993ba;--accent-ink:#22242f;--accent-text:#c3caec;--wash:#343a55;--apricot:#8993ba;--primary:#acb4d6;--primary-ink:#22242f}
+.app-shell.look-lunar.look-lunar.look-lunar.light-mode{--ink:#2e313a;--muted:#6c6d80;--canvas:#fff4e3;--surface:#fffaf1;--surface-2:#f1f0f8;--line:rgba(46,49,58,.2)}
+.app-shell.look-lunar.look-lunar.look-lunar:not(.light-mode){--ink:#fff4e3;--muted:#b4b6cb;--canvas:#22242f;--surface:#2b2e3d;--surface-2:#343849;--line:rgba(255,244,227,.16)}
+
+/* Cozy paints a soft gradient on the shell; Lunar is a flat cream (or night) page with an animated hand-drawn sky behind it. */
+.app-shell.look-lunar{background-color:var(--canvas)!important;background-image:none!important;isolation:isolate}
+.lc-sky{position:fixed;inset:0;width:100%;height:100%;z-index:-1;pointer-events:none}
+
+/* ---------- fonts: a marker for headings and the frame, a softer hand for reading ---------- */
+.app-shell.look-lunar{--lunar-font:'Gochi Hand','Patrick Hand','Comic Neue',system-ui,sans-serif;--lunar-marker:'Gochi Hand','Patrick Hand','Comic Neue',system-ui,sans-serif;--head:var(--lunar-marker);font-family:var(--lunar-font);font-weight:400;font-size:17px}
+.app-shell.look-lunar :is(p,span,small,strong,b,label,li,td,th,a,button,input,textarea,select){font-family:var(--lunar-font)}
+.app-shell.look-lunar :is(h1,h2,h3,h4,h5){font-family:var(--lunar-marker);font-weight:400;letter-spacing:0}
+
+/* ---------- hand-drawn shapes: a wobbly fill behind the content (the content itself stays crisp) ---------- */
+.look-lunar .lc-hand{position:relative;isolation:isolate;background:none!important}
+.look-lunar .lc-hand::before{content:"";position:absolute;inset:0;z-index:-1;background:var(--hand,var(--lc-navy));border-radius:var(--hr,16px);filter:url(#lc-rough);pointer-events:none}
+.look-lunar .lc-hand.sm::before{filter:url(#lc-rough-s)}
+
+.hd{filter:url(#lc-rough-i)}
+.lc-moon-svg{filter:url(#lc-rough-m)}
+.lc-ico.lc-hand::before{background:none;border:2px solid var(--lc-peri2);border-radius:50% 46% 52% 48%/48% 52% 46% 54%}
+.lc-ico.lc-hand{color:var(--lc-ink)}
+
+/* inner pages (first pass): doodle outlines on the standard panels */
+.app-shell.look-lunar.look-lunar .panel{border:2px solid var(--lc-ink);border-radius:20px 15px 22px 14px/15px 22px 14px 20px;box-shadow:none;background:var(--surface)}
+.app-shell.look-lunar.look-lunar .primary-button{border-radius:999px}
+
+/* ---------- no sidebar, no top bar: the Lunar frame replaces them ---------- */
+.app-shell.look-lunar .sidebar,.app-shell.look-lunar .topbar,.app-shell.look-lunar .bottom-tabs,.app-shell.look-lunar .app-footer,.app-shell.look-lunar .peach-fab,.app-shell.look-lunar .mobile-menu-button,.app-shell.look-lunar .mobile-scrim{display:none!important}
+.app-shell.look-lunar .main-area,.app-shell.look-lunar .sidebar-collapsed~.main-area{margin-left:0!important;padding-bottom:0}
+.app-shell.look-lunar .page-content{max-width:1320px;padding:136px 110px 160px 112px;box-sizing:border-box}
+
+/* ---------- pages slide sideways (direction set by LunarChrome) ---------- */
+html[data-lunar-dir] .app-shell.look-lunar .page-content>*{animation:lunarIn .46s cubic-bezier(.22,.8,.3,1) both;animation-delay:0s}
+html[data-lunar-dir="r"]{--lunar-x:38px;--lunar-y:0px}html[data-lunar-dir="l"]{--lunar-x:-38px;--lunar-y:0px}
+html[data-lunar-dir="d"]{--lunar-x:0px;--lunar-y:42px}html[data-lunar-dir="u"]{--lunar-x:0px;--lunar-y:-42px}
+@keyframes lunarIn{from{opacity:0;translate:var(--lunar-x,0px) var(--lunar-y,0px)}to{opacity:1;translate:0 0}}
+@keyframes lcPill{from{opacity:0;translate:0 8px}to{opacity:1;translate:0 0}}
+@keyframes lcPulse{50%{opacity:.35}}
+
+/* ---------- frame: dots + pill, timer, rail, chat/avatar, moons ---------- */
+.lc{position:relative;z-index:30}
+.lc-fade{position:fixed;left:0;right:0;z-index:25;pointer-events:none}
+.lc-fade.top{top:0;height:104px;background:linear-gradient(var(--lc-bg) 40%,transparent)}
+.lc-fade.bottom{bottom:0;height:130px;background:linear-gradient(transparent,var(--lc-bg) 70%)}
+.lc>:not(.lc-fade):not(.lc-defs){position:fixed;z-index:30}
+.lc-defs{position:absolute;width:0;height:0;overflow:hidden}
+
+.lc-pager{top:26px;left:30px;display:flex;align-items:center;gap:14px}
+.lc-dots{display:flex;align-items:center;gap:8px}
+.lc-dot{position:relative;width:12px;height:12px;padding:0;border:0;cursor:pointer;--hand:var(--lc-peri2);--hr:50%;transition:transform .3s cubic-bezier(.22,.8,.3,1)}
+.lc-dot:nth-child(2n){--hr:46% 54% 50% 50%/52% 48% 54% 46%}
+.lc-dot:nth-child(3n){--hr:54% 46% 48% 52%/46% 54% 50% 50%}
+.lc-dot::after{content:"";position:absolute;inset:-9px -4px}
+.lc-dot:hover{transform:scale(1.25)}
+.lc-dot.on{--hand:var(--lc-peri);transform:scale(1.55)}
+.lc-pill{padding:9px 30px 10px;color:var(--lc-navy);font-family:var(--lunar-marker);font-size:26px;line-height:1.1;text-transform:uppercase;letter-spacing:.04em;--hand:var(--lc-peri);--hr:36px 30px 38px 26px/28px 36px 30px 38px;animation:lcPill .35s cubic-bezier(.22,.8,.3,1) both}
+.app-shell.look-lunar:not(.light-mode) .lc-pill{color:#22242f}
+
+.lc-sub{top:90px;left:30px;display:flex;gap:12px}
+.lc-sub button{min-height:36px;padding:0 20px;border:0;color:var(--lc-navy);font-family:var(--lunar-marker);font-size:20px;cursor:pointer;--hand:var(--lc-peri2);--hr:14px 11px 15px 10px/11px 14px 10px 15px;transition:transform .2s}
+.lc-sub button:nth-child(2){--hr:11px 15px 10px 14px/15px 10px 14px 11px}
+.lc-sub button:hover{transform:translateY(-2px) rotate(-1.5deg)}.lc-sub button.on{--hand:var(--lc-peri)}
+.app-shell.look-lunar:not(.light-mode) .lc-sub button{color:#22242f}
+.lc-tools{top:24px;right:30px;display:flex;align-items:center;gap:10px}
+.lc-timer{display:inline-flex;align-items:center;gap:9px;min-height:52px;padding:0 24px;border:0;color:var(--lc-pink);font-family:var(--lunar-marker);font-size:32px;letter-spacing:.06em;font-variant-numeric:tabular-nums;cursor:pointer;--hand:var(--lc-navy);--hr:16px 12px 18px 11px/12px 17px 11px 16px}
+.lc-timer i{width:8px;height:8px;border-radius:50%;background:var(--lc-peri);animation:lcPulse 1.6s ease-in-out infinite}
+.lc-ico{display:grid;place-items:center;width:44px;height:44px;border:0;border-radius:14px;background:transparent;color:var(--lc-ink);cursor:pointer;transition:transform .2s}
+.lc-ico:hover{transform:rotate(-8deg) scale(1.08)}
+.lc-ico.lc-hand::before{transition:border-color .2s}.lc-ico:hover::before{border-color:var(--lc-peri)}
+
+.lc-rail{right:30px;top:36%;display:flex;flex-direction:column;gap:18px}
+.lc-rail button{display:grid;place-items:center;width:58px;height:58px;border:0;color:var(--lc-navy);cursor:pointer;transition:transform .2s;--hand:var(--lc-peri);--hr:16px 12px 18px 12px/13px 17px 12px 18px}
+.lc-rail button:nth-child(2){--hr:12px 18px 13px 17px/18px 12px 17px 13px}
+.lc-rail button:hover{transform:translateX(-4px) rotate(-2deg)}
+.lc-rail button.on{--hand:var(--lc-peri2);transform:translateX(-6px)}
+
+.lc-corner{left:30px;bottom:26px;display:flex;flex-direction:column;gap:14px;align-items:flex-start}
+.lc-round{display:grid;place-items:center;width:60px;height:60px;border:0;color:var(--lc-pink);cursor:pointer;transition:transform .2s;--hand:var(--lc-navy);--hr:50% 46% 52% 48%/48% 52% 46% 54%}
+.lc-round.avatar{font-family:var(--lunar-marker);font-size:26px;text-transform:uppercase;--hand:var(--lc-track)}
+.lc-round:hover{transform:translateY(-3px) rotate(-4deg)}.lc-round.on{--hand:var(--lc-peri)}
+
+.lc-moons{right:34px;bottom:24px;display:flex;flex-direction:column;align-items:center;gap:10px;color:var(--lc-ink)}
+.lc-moon-row{display:flex;align-items:flex-end;gap:12px}
+.lc-moon{position:relative;display:grid;place-items:center}
+.lc-moon b{position:absolute;top:-13px;width:14px;height:4px;border-radius:3px;background:var(--lc-peri)}
+.lc-moon-dark{fill:var(--lc-navy)}.lc-moon-lit{fill:var(--lc-cream)}.lc-moon-line{fill:none;stroke:var(--lc-navy);stroke-width:1.5;stroke-linejoin:round}.lc-moon-line.two{stroke-width:.8;opacity:.6}
+.app-shell.look-lunar:not(.light-mode) .lc-moon-line{stroke:var(--lc-peri2)}
+/* a little smaller overall */
+.app-shell.look-lunar .page-content{zoom:.86}
+.lc>:not(.lc-fade):not(.lc-defs){zoom:.86}
+.lc-moons small{font-family:var(--lunar-marker);font-size:17px;color:var(--lc-soft);letter-spacing:.05em}
+
+@media (max-width:900px){.app-shell.look-lunar .page-content{padding-right:48px;padding-left:48px}.lc-rail{display:none}}
+@media (max-width:700px){
+  .app-shell.look-lunar .page-content{padding:144px 16px 160px!important}
+  .lc-sub{top:96px;left:14px;gap:8px}.lc-sub button{font-size:17px;padding:0 14px;min-height:32px}
+  .lc-pager{top:14px;left:14px;flex-direction:column-reverse;align-items:flex-start;gap:10px}
+  .lc-pill{font-size:19px;padding:6px 22px 7px}
+  .lc-tools{top:14px;right:12px;gap:2px}.lc-timer{min-height:40px;padding:0 14px;font-size:22px}.lc-ico{width:36px;height:36px}
+  .lc-corner{left:14px;bottom:14px}.lc-round{width:48px;height:48px}
+  .lc-moons{right:14px;bottom:14px}.lc-moon-row{gap:5px}.lc-moon svg{width:18px;height:18px}.lc-moons small{font-size:14px}
+}
+
+/* ======================= v203: "Rise of the Half Moon" restyle =======================
+   Colours, shapes and decoration only. Purple moonlit night by default; blue when the accent is Ink.
+   Hand-drawn wobble is swapped for chunky rounded game pieces with a bottom lip. Layout is untouched. */
+@import url('https://fonts.googleapis.com/css2?family=Fredoka:wght@400;500;600&family=Nunito:wght@500;600;700&display=swap');
+.app-shell.look-lunar.look-lunar.look-lunar.look-lunar{--lc-bg:#efe9ff;--lc-navy:#4b3a9b;--lc-peri:#9a82f5;--lc-peri2:#c4b3ff;--lc-pink:#fff8e0;--lc-dim:#d9cffc;--lc-cream:#ffe9a0;--lc-track:#6c58c4;--lc-ink:#2b2060;--lc-soft:#6c58c4;--lc-star:#f2b93b;--lc-lip:rgba(60,40,140,.28);--lc-glow:rgba(154,130,245,.35);--lc-sky1:#f6f1ff;--lc-sky2:#e2d8ff;
+  --lunar-font:'Nunito','Fredoka',system-ui,sans-serif;--lunar-marker:'Fredoka','Nunito',system-ui,sans-serif;--head:'Fredoka','Nunito',system-ui,sans-serif}
+.app-shell.look-lunar.look-lunar.look-lunar.look-lunar:not(.light-mode){--lc-bg:#241a4d;--lc-navy:#3b2d7c;--lc-peri:#b79cff;--lc-peri2:#8f78e6;--lc-pink:#fff3c9;--lc-dim:#cbbcff;--lc-cream:#ffe9a0;--lc-track:#5846ab;--lc-ink:#f4efff;--lc-soft:#c9b8ff;--lc-star:#ffe08a;--lc-lip:rgba(10,4,40,.55);--lc-glow:rgba(183,156,255,.28);--lc-sky1:#33236b;--lc-sky2:#1b1340}
+/* blue tint */
+.app-shell.look-lunar.look-lunar.look-lunar.look-lunar.accent-ink{--lc-bg:#e8f1ff;--lc-navy:#27488f;--lc-peri:#5e9bf2;--lc-peri2:#a9ccff;--lc-ink:#12274f;--lc-soft:#3f6cbf;--lc-track:#3f6cbf;--lc-lip:rgba(20,50,120,.28);--lc-glow:rgba(94,155,242,.35);--lc-sky1:#f1f7ff;--lc-sky2:#d6e6ff}
+.app-shell.look-lunar.look-lunar.look-lunar.look-lunar.accent-ink:not(.light-mode){--lc-bg:#10244d;--lc-navy:#244a96;--lc-peri:#7cb7ff;--lc-peri2:#4f8fe6;--lc-ink:#eef5ff;--lc-soft:#b8d6ff;--lc-track:#3d6bc0;--lc-lip:rgba(2,10,40,.55);--lc-glow:rgba(124,183,255,.28);--lc-sky1:#1c3a78;--lc-sky2:#0b1a3d}
+/* shared accent + surface variables follow the tint */
+.app-shell.look-lunar.look-lunar.look-lunar.look-lunar{--accent:var(--lc-peri);--accent-ink:#2a1b5e;--accent-text:var(--lc-navy);--wash:var(--lc-sky2);--apricot:var(--lc-peri2);--primary:var(--lc-navy);--primary-ink:#fff8e0;--ink:var(--lc-ink);--muted:var(--lc-soft);--canvas:var(--lc-bg);--surface:#fff;--surface-2:var(--lc-sky1);--line:var(--lc-lip)}
+.app-shell.look-lunar.look-lunar.look-lunar.look-lunar:not(.light-mode){--accent:var(--lc-peri);--accent-ink:#1d1245;--accent-text:var(--lc-peri);--wash:var(--lc-navy);--primary:var(--lc-peri);--primary-ink:#1d1245;--surface:#30237a;--surface-2:#3b2d8c;--line:rgba(200,185,255,.22)}
+.app-shell.look-lunar.look-lunar.look-lunar.look-lunar.accent-ink:not(.light-mode){--surface:#1b3a80;--surface-2:#244a96;--line:rgba(160,200,255,.24)}
+.app-shell.look-lunar.look-lunar.look-lunar.look-lunar.accent-ink.light-mode{--surface:#fff}
+
+/* night sky: a soft gradient with a glowing half moon tucked in the corner */
+.app-shell.look-lunar.look-lunar{background-image:radial-gradient(120% 90% at 85% -10%,var(--lc-sky1),transparent 60%),linear-gradient(180deg,var(--lc-sky1),var(--lc-sky2))!important}
+.app-shell.look-lunar::before{content:"";position:fixed;z-index:-1;pointer-events:none;top:64px;right:8vw;width:150px;height:150px;border-radius:50%;
+  background:linear-gradient(90deg,var(--lc-cream) 0 50%,transparent 50%);box-shadow:0 0 70px 24px var(--lc-glow);opacity:.95;
+  -webkit-mask:radial-gradient(circle at 50% 50%,#000 0 71%,transparent 72%);mask:radial-gradient(circle at 50% 50%,#000 0 71%,transparent 72%)}
+.app-shell.look-lunar::after{content:"";position:fixed;z-index:-1;pointer-events:none;top:64px;right:8vw;width:150px;height:150px;border-radius:50%;border:3px solid var(--lc-cream);opacity:.5;box-sizing:border-box}
+.app-shell.look-lunar.light-mode::before{opacity:.8}
+@media (max-width:900px){.app-shell.look-lunar::before,.app-shell.look-lunar::after{width:90px;height:90px;top:70px;right:16px}}
+
+/* chunky rounded game pieces: no wobble, a darker lip underneath */
+.look-lunar .lc-hand::before{filter:none!important;border-radius:var(--gr,18px)!important;box-shadow:0 4px 0 var(--lc-lip),inset 0 2px 0 rgba(255,255,255,.28)}
+.lc-pill{--gr:999px;color:#2a1b5e!important;font-weight:600;letter-spacing:.06em}
+.lc-sub button{--gr:999px;color:#2a1b5e!important;font-weight:500}
+.lc-timer{--gr:999px;color:var(--lc-pink)!important;font-weight:500}
+.lc-rail button,.lc-round{--gr:20px}.lc-round{--gr:50%}
+.lc-dot{--gr:50%}
+.lc-ico.lc-hand::before{border:2.5px solid var(--lc-peri2);box-shadow:0 3px 0 var(--lc-lip);border-radius:50%!important}
+.app-shell.look-lunar .lc-rail button,.app-shell.look-lunar .lc-round{color:#2a1b5e}.app-shell.look-lunar .lc-round{color:var(--lc-pink)}
+.lc-moon-dark{fill:var(--lc-navy)}.lc-moon-lit{fill:var(--lc-cream)}
+.app-shell.look-lunar:not(.light-mode) .lc-moon-line{stroke:var(--lc-cream)}
+.app-shell.look-lunar .lc-fade.top{background:linear-gradient(var(--lc-sky1) 30%,transparent)}
+.app-shell.look-lunar .lc-fade.bottom{background:linear-gradient(transparent,var(--lc-sky2) 70%)}
+.app-shell.look-lunar:not(.light-mode) .lc-fade.top{background:linear-gradient(#2a1d5c 30%,transparent)}
+.app-shell.look-lunar:not(.light-mode).accent-ink .lc-fade.top{background:linear-gradient(#153066 30%,transparent)}
+
+/* panels, buttons, inputs on inner pages */
+.app-shell.look-lunar.look-lunar.look-lunar .panel,.app-shell.look-lunar.look-lunar .widget{border:2.5px solid var(--lc-peri2);border-radius:26px;box-shadow:0 5px 0 var(--lc-lip);background:var(--surface)}
+.app-shell.look-lunar.look-lunar.look-lunar:not(.light-mode) .panel{border-color:rgba(200,185,255,.4)}
+.app-shell.look-lunar.look-lunar .primary-button,.app-shell.look-lunar.look-lunar button.primary{border-radius:999px;background:var(--lc-peri);color:#2a1b5e;border:0;font-weight:700;box-shadow:0 4px 0 var(--lc-lip);transition:transform .15s,box-shadow .15s}
+.app-shell.look-lunar .primary-button:hover{transform:translateY(-2px);box-shadow:0 6px 0 var(--lc-lip)}.app-shell.look-lunar .primary-button:active{transform:translateY(3px);box-shadow:0 1px 0 var(--lc-lip)}
+.app-shell.look-lunar :is(input,textarea,select):not([type=checkbox]):not([type=radio]):not([type=range]){border-radius:16px}
+.app-shell.look-lunar :is(h1,h2,h3){font-weight:600}
+/* segmented controls + tabs follow the tint */
+.app-shell.look-lunar.look-lunar .segmented-settings{border:2.5px solid var(--lc-peri2);border-radius:999px;background:transparent;padding:3px;gap:2px}
+.app-shell.look-lunar.look-lunar .segmented-settings button{border-radius:999px;color:var(--lc-ink)!important;background:transparent!important;font-weight:700}
+.app-shell.look-lunar.look-lunar .segmented-settings button.selected{background:var(--lc-peri)!important;color:#2a1b5e!important;box-shadow:0 3px 0 var(--lc-lip)}
+/* smooth the remaining wobbly bits: offset shadow cards become clean rounded cards with a lip */
+.app-shell.look-lunar :is(.ch-card,.lt-card,.lt-add,.calendar-page .cal-big,.calendar-page .cal-daylist)::after{transform:translate(0,6px)!important;background:var(--lc-lip)!important;opacity:1!important;border-radius:24px!important;filter:none!important}
+.app-shell.look-lunar :is(.ch-card,.lt-card,.lt-add,.cal-big,.cal-daylist).lc-hand::before,.app-shell.look-lunar :is(.ch-card,.lt-card,.lt-add)::before{border-radius:24px!important;filter:none!important}
+.app-shell.look-lunar :is(.lc-hand.sm,.ch-pill)::before{filter:none!important}
+.app-shell.look-lunar :is(.hd,.ch-ring,.lc-moon-svg){filter:none!important}

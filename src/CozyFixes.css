@@ -1,0 +1,464 @@
+/* Fixes and polish for the Cozy Overview and Insights (v194). Loaded after App.css, before the Lunar files.
+   Nothing here targets the Lunar look. */
+
+/* ---------- Overview head: greeting and actions on the left, a mini calendar on the right ---------- */
+.ov2-left{display:flex;flex-direction:column;justify-content:center;gap:20px;min-width:0;padding:4px 0 2px}
+.ov2-date{display:inline-flex;align-items:center;gap:8px}
+.ov2-date::before{content:"";width:8px;height:8px;border-radius:50%;background:var(--accent)}
+.ov2-greet h1{font-size:clamp(30px,3.4vw,40px);line-height:1.08}
+.ov2-greet p{font-size:16px;line-height:1.5;max-width:46ch}
+.ov2-actions{gap:10px}.ov2-btn{min-height:38px;padding:0 17px;font-size:13.5px}
+.ov2-cal{display:flex;flex-direction:column;gap:8px;padding:14px 14px 12px;border-radius:20px;border:1px solid var(--line);background:var(--surface)}
+.oc-head{display:flex;align-items:center;justify-content:space-between;gap:8px}
+.oc-head strong{font-size:14.5px;letter-spacing:-.005em;color:var(--ink)}
+.oc-nav{display:grid;place-items:center;width:28px;height:28px;border:0;border-radius:50%;background:transparent;color:var(--muted);font-size:20px;line-height:1;cursor:pointer;transition:background .15s,color .15s}
+.oc-nav:hover{background:var(--wash);color:var(--accent-text)}
+.oc-grid{display:grid;grid-template-columns:repeat(7,1fr);gap:2px 0;text-align:center}
+.oc-dow{font-size:10.5px;font-weight:800;letter-spacing:.06em;color:var(--muted);padding:2px 0 4px}
+.oc-day{position:relative;aspect-ratio:1;display:grid;place-items:center;max-height:34px;border:0;border-radius:50%;background:transparent;color:var(--ink);font:inherit;font-size:12.5px;font-weight:600;cursor:pointer;transition:background .15s}
+.oc-day:hover{background:var(--wash)}
+.oc-day.today{background:var(--accent);color:var(--accent-ink);font-weight:800}
+.oc-day.ev::after,.oc-day.due::before{content:"";position:absolute;bottom:3px;width:4px;height:4px;border-radius:50%}
+.oc-day.ev::after{background:var(--accent);right:calc(50% - 5px)}
+.oc-day.due::before{border:1.5px solid var(--accent-text);box-sizing:border-box;left:calc(50% - 5px);width:5px;height:5px}
+.oc-day.today.ev::after{background:var(--accent-ink)}.oc-day.today.due::before{border-color:var(--accent-ink)}
+.oc-foot{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:4px 10px;margin-top:4px;padding-top:9px;border-top:1px solid var(--line);font-size:12px;color:var(--muted)}
+.oc-foot b{color:var(--ink)}
+.oc-key{display:inline-flex;align-items:center;gap:5px;font-size:11px}.oc-key i{width:6px;height:6px;border-radius:50%;background:var(--accent)}.oc-key i.due{background:transparent;border:1.5px solid var(--accent-text);box-sizing:border-box;margin-left:4px}
+.oc-link{border:0;background:none;color:var(--accent-text);font:inherit;font-size:12px;font-weight:800;cursor:pointer;padding:0}.oc-link:hover{text-decoration:underline}
+@media(max-width:900px){.ov2-head{grid-template-columns:1fr}.ov2-cal{max-width:380px}}
+
+/* ---------- Short widgets: no decorative pattern behind a one-row widget (it crowded the content) ---------- */
+.dashboard-grid>.widget[data-hs="1"].wp-waves::before,.dashboard-grid>.widget[data-hs="1"].wp-peach::before,.dashboard-grid>.widget[data-hs="1"].wp-dots::before{display:none}
+.dashboard-grid>.widget[data-hs="1"] .sticky-text{background:transparent;border:1.5px dashed var(--line)}
+.dashboard-grid>.widget[data-hs="1"] .empty-state{padding:6px 0;background:none;border:0}
+
+/* ---------- Insights: panels that scroll when the list is long (they were clipped with no way to scroll) ---------- */
+.ins-grid .panel.ins-mastery,.ins-grid .panel.ins-revisit{max-height:340px;overflow-y:auto!important;overflow-x:hidden!important;overscroll-behavior:auto;scrollbar-width:thin;scrollbar-color:color-mix(in srgb,var(--accent) 45%,transparent) transparent}
+.ins-grid .panel.ins-hours{max-height:none;overflow:visible!important}
+.ins-grid .ins-mastery>.panel-heading,.ins-grid .ins-revisit>.panel-heading{position:sticky;top:0;z-index:2;background:var(--surface);padding-bottom:6px}
+.sh-decklist,.mp-grid,.wc-add-list{overscroll-behavior:auto}
+
+/* ---------- Stats: roomier, clearer ---------- */
+.ins-grid{gap:16px}
+.ins-grid .panel-heading h2{font-size:16px!important}.ins-grid .panel-heading p{font-size:12.5px!important}
+.ins-grid .ic-stat{padding:12px 16px!important;border-radius:16px}
+.ins-grid .ic-stat .stat-value{font-size:26px}.ins-grid .ic-stat .stat-label{font-size:11px;letter-spacing:.08em}
+.ins-grid .panel{padding:18px 20px}
+.ins-grid .mastery-row,.ins-grid .hard-row{border-bottom:1px solid var(--line)}.ins-grid .mastery-row:last-child,.ins-grid .hard-row:last-child{border-bottom:0}
+.ins-grid .ic-cell{border-radius:4px}
+
+
+/* ================= v195: Overview, motivating hero + clean widgets ================= */
+/* Hero: one warm card holding greeting, a push to begin, progress and the mini calendar */
+.look-cozy .ov2-head{display:grid;grid-template-columns:minmax(0,1fr) 288px;gap:28px;align-items:center;padding:30px 32px;border-radius:30px;border:1px solid var(--line);position:relative;overflow:hidden;
+  background:radial-gradient(520px 260px at 0% 0%,color-mix(in srgb,var(--accent) 24%,transparent),transparent 70%),linear-gradient(135deg,color-mix(in srgb,var(--accent) 13%,var(--surface)),var(--surface))}
+.look-cozy .ov2-left{display:flex;flex-direction:column;gap:18px;min-width:0;padding:0;justify-content:center}
+.look-cozy .ov2-greet{display:flex;flex-direction:column}
+.look-cozy .ov2-date{font-size:11.5px;font-weight:800;letter-spacing:.12em;text-transform:uppercase;color:var(--accent-text);margin-bottom:10px}
+.look-cozy .ov2-greet h1{font-size:clamp(32px,3.8vw,46px);line-height:1.05;letter-spacing:-.02em;margin:0;color:var(--ink)}
+.look-cozy .ov2-greet .ov2-line{margin:12px 0 0;font-size:clamp(16px,1.5vw,19px);line-height:1.45;max-width:36ch;color:var(--ink);font-weight:600;opacity:.88}
+.look-cozy .ov2-greet .ov2-now{margin:8px 0 0;font-size:13.5px;color:var(--muted);max-width:none}.look-cozy .ov2-now b{color:var(--ink)}
+.ov2-progress{display:flex;flex-direction:column;gap:7px;max-width:420px;font-size:12.5px;font-weight:700;color:var(--muted)}
+.ov2-pbar{display:block;height:8px;border-radius:99px;background:color-mix(in srgb,var(--accent) 18%,transparent);overflow:hidden}
+.ov2-pbar b{display:block;height:100%;min-width:8px;border-radius:99px;background:var(--accent);transition:width .5s cubic-bezier(.2,.8,.2,1)}
+.look-cozy .ov2-actions{display:flex;flex-wrap:wrap;align-items:center;gap:10px}
+.ov2-cta{display:inline-flex;align-items:center;gap:12px;min-height:52px;padding:7px 22px 7px 8px;border:0;border-radius:999px;background:var(--accent);color:var(--accent-ink);font:inherit;text-align:left;cursor:pointer;max-width:100%;box-shadow:0 10px 24px color-mix(in srgb,var(--accent) 38%,transparent);transition:transform .15s,box-shadow .15s}
+.ov2-cta:hover{transform:translateY(-2px);box-shadow:0 14px 28px color-mix(in srgb,var(--accent) 46%,transparent)}
+.ov2-cta-ic{display:grid;place-items:center;flex:none;width:38px;height:38px;border-radius:50%;background:color-mix(in srgb,var(--accent-ink) 16%,transparent)}
+.ov2-cta-tx{display:flex;flex-direction:column;min-width:0;line-height:1.2}.ov2-cta-tx strong{font-size:15px;font-weight:800}
+.ov2-cta-tx small{font-size:12px;font-weight:600;opacity:.82;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:26ch}
+.look-cozy .ov2-btn{background:color-mix(in srgb,var(--surface) 70%,transparent)}
+.look-cozy .ov2-cal{background:color-mix(in srgb,var(--surface) 78%,transparent);backdrop-filter:blur(6px)}
+@media(max-width:900px){.look-cozy .ov2-head{grid-template-columns:1fr;padding:22px 20px}}
+
+/* Stat strip: calmer cards */
+.look-cozy .ov2-card{border-radius:20px}
+
+/* The square behind Focus / This week: the stack wrapper must be invisible, only its two cards show */
+.dashboard-grid .widget.widget-stack,.dashboard-grid .right-column>.widget.widget-stack{background:transparent!important;border:0!important;box-shadow:none!important;border-radius:24px;outline:0}
+.dashboard-grid .widget.widget-stack.editing{outline:2px dashed var(--line)!important;outline-offset:3px}
+.widget-stack>.stack-card{border-radius:24px}
+
+/* Widgets: one soft card each, no box inside the box */
+.look-cozy .dashboard-grid .widget-sticky .sticky-text{background:transparent;border:0;box-shadow:none;padding:2px 2px 0;font-size:15px;line-height:1.6;outline:0}
+.look-cozy .dashboard-grid .widget-sticky .sticky-text:focus{box-shadow:none}
+.look-cozy .dashboard-grid .widget-sticky::before{opacity:.45}
+.look-cozy .dashboard-grid .widget .clock-row{background:color-mix(in srgb,var(--accent) 8%,transparent);border:0;border-radius:14px}
+.look-cozy .dashboard-grid .widget .clock-row.home,.look-cozy .dashboard-grid .widget .clock-row.you{background:color-mix(in srgb,var(--accent) 16%,transparent)}
+.look-cozy .dashboard-grid .widget input,.look-cozy .dashboard-grid .widget textarea{outline:0}
+.ov2-cta,.ov2-cta small,.ov2-cta strong{color:var(--accent-ink)}
+.look-cozy .dashboard-grid .widget-sticky.wp-peach::before{opacity:.13}
+
+
+/* ================= v196: Ivory accent + Cozy palette that follows the accent ================= */
+/* Ivory: warm white-gold. Light mode gets a deeper gold accent so it still reads on ivory paper. */
+.app-shell.light-mode.accent-ivory{--accent:#d6c391;--accent-ink:#2f2713;--accent-text:#7a6420;--wash:#f6efdb;--primary:#d6c391}
+.app-shell:not(.light-mode).accent-ivory{--accent:#f1e9d4;--accent-ink:#262013;--accent-text:#f1e9d4;--wash:#322d22;--primary:#f1e9d4}
+
+/* Every accent except Peach: swap the plum/pink neutrals for warm neutrals lightly tinted by the accent */
+.app-shell.look-cozy:not(.accent-peach){--ink:color-mix(in srgb,var(--accent) 10%,#3a3530);--muted:color-mix(in srgb,var(--accent) 16%,#857d74);
+  --canvas:color-mix(in srgb,var(--accent) 9%,#fffefb);--surface:#fffefb;--surface-2:color-mix(in srgb,var(--accent) 14%,#fffefb);--line:color-mix(in srgb,var(--accent) 30%,#fffefb)}
+.app-shell.look-cozy:not(.accent-peach):not(.light-mode){--ink:#f4efe6;--muted:color-mix(in srgb,var(--accent) 22%,#a69f94);
+  --canvas:color-mix(in srgb,var(--accent) 6%,#171513);--surface:color-mix(in srgb,var(--accent) 5%,#211e1b);--surface-2:color-mix(in srgb,var(--accent) 9%,#272320);--line:color-mix(in srgb,var(--accent) 16%,#2b2723)}
+.app-shell.look-cozy.side-light:not(.accent-peach){--side:color-mix(in srgb,var(--accent) 14%,#fffefb);--side-ink:#3a3530;--side-muted:#857d74;--side-faint:#a69f94}
+.app-shell.look-cozy.side-light:not(.accent-peach):not(.light-mode){--side:color-mix(in srgb,var(--accent) 6%,#12100f);--side-ink:#f4efe6;--side-muted:#a69f94;--side-faint:#857d74;--side-line:#2b2723}
+.look-cozy:not(.accent-peach) .workspace-welcome,.look-cozy:not(.accent-peach) .section-intro{background:linear-gradient(135deg,color-mix(in srgb,var(--accent) 20%,var(--surface)),color-mix(in srgb,var(--accent) 6%,var(--surface)))}
+/* Decorative patterns were fixed coral: tone them to neutral on other accents */
+.look-cozy:not(.accent-peach) .panel.wp-dots::before,.look-cozy:not(.accent-peach) .panel.wp-waves::before,.look-cozy:not(.accent-peach) .panel.wp-peach::before{filter:grayscale(1) sepia(.6);opacity:.10}
+/* Pills: green/lilac variants only on Peach; elsewhere stay in the accent family */
+.look-cozy:not(.accent-peach) .pill,.look-cozy:not(.accent-peach) .pill:nth-child(3n+2),.look-cozy:not(.accent-peach) .pill:nth-child(3n){background:color-mix(in srgb,var(--accent) 18%,var(--surface));border-color:color-mix(in srgb,var(--accent) 34%,var(--surface));color:var(--accent-text)}
+/* Text on accent fills: always readable */
+.look-cozy .ov2-btn.primary,.look-cozy .primary-button,.ov2-cta{color:var(--accent-ink)}
+.look-cozy:not(.accent-peach) .ov2-head{background:radial-gradient(520px 260px at 0% 0%,color-mix(in srgb,var(--accent) 22%,transparent),transparent 70%),linear-gradient(135deg,color-mix(in srgb,var(--accent) 10%,var(--surface)),var(--surface))}
+
+/* ================= v197: notifications: actions, priority, day groups ================= */
+.nt-act{display:inline-flex;align-items:center;gap:6px;margin:8px 0 2px;min-height:30px;padding:0 14px;border:0;border-radius:999px;background:var(--accent);color:var(--accent-ink);font:inherit;font-size:12.5px;font-weight:800;cursor:pointer;transition:transform .15s,filter .15s}
+.nt-act:hover{transform:translateY(-1px);filter:brightness(1.06)}
+.nt-group{margin:10px 6px 2px;font-size:10.5px;font-weight:800;letter-spacing:.1em;text-transform:uppercase;color:var(--muted)}
+.nt-groups{overflow-y:auto;min-height:0;flex:1}.nt-groups .nt-list{overflow:visible;max-height:none}
+.nt-item.pr-high,.nt-toast.pr-high{box-shadow:inset 3px 0 0 var(--accent)}
+.nt-item.pr-high .nt-text strong::after,.nt-toast.pr-high .nt-text strong::after{content:"Important";margin-left:8px;padding:1px 8px;border-radius:99px;background:color-mix(in srgb,var(--accent) 22%,transparent);color:var(--accent-text);font-size:10px;font-weight:800;letter-spacing:.06em;text-transform:uppercase;vertical-align:middle}
+.nt-item.pr-soft .nt-text strong{font-weight:700;opacity:.9}
+.nt-exam,.nt-streak,.nt-recap,.nt-plan{background:color-mix(in srgb,var(--accent) 18%,transparent);color:var(--accent-text)}
+
+/* v198: Overview hero: no corner glow, one flat soft tint */
+.look-cozy .ov2-head,.look-cozy:not(.accent-peach) .ov2-head{background:color-mix(in srgb,var(--accent) 8%,var(--surface))}
+
+/* v199: the stat cards live inside the Overview header; Task / Note / Event are in the top bar only */
+.look-cozy .ov2-head{overflow:visible;row-gap:22px}
+.look-cozy .ov2-head .ov2-strip{grid-column:1/-1;grid-template-columns:repeat(auto-fill,minmax(158px,1fr));gap:10px;padding-top:22px;border-top:1px solid color-mix(in srgb,var(--accent) 22%,transparent)}
+.look-cozy .ov2-head .ov2-card{background:color-mix(in srgb,var(--surface) 62%,transparent);border-color:transparent;border-radius:18px}
+.look-cozy .ov2-head .ov2-card:hover{background:var(--surface);border-color:color-mix(in srgb,var(--accent) 40%,transparent)}
+.look-cozy .ov2-head .ov2-main{padding:13px 16px 14px}
+.look-cozy .ov2-head .ov2-main strong{font-size:26px}
+.look-cozy .ov2-head .ov2-add{min-height:0;border-color:color-mix(in srgb,var(--accent) 35%,transparent)}
+
+/* v200: stats as compact pills, not cards */
+.look-cozy .ov2-head .ov2-strip{display:flex;flex-wrap:wrap;gap:8px;padding-top:18px}
+.look-cozy .ov2-head .ov2-card{border-radius:999px;overflow:visible;background:color-mix(in srgb,var(--surface) 60%,transparent);border:1px solid color-mix(in srgb,var(--accent) 22%,transparent)}
+.look-cozy .ov2-head .ov2-main{display:flex;align-items:center;gap:8px;width:auto;padding:7px 14px;min-height:36px}
+.look-cozy .ov2-head .ov2-main strong{order:-1;font-size:15px;line-height:1;font-weight:800}
+.look-cozy .ov2-head .ov2-label{font-size:11px;letter-spacing:.06em}
+.look-cozy .ov2-head .ov2-main small,.look-cozy .ov2-head .ov2-bar{display:none}
+.look-cozy .ov2-head .ov2-act{position:static;margin:0 6px 0 -4px;min-height:24px;padding:0 10px;font-size:11.5px}
+.look-cozy .ov2-head .ov2-card{display:flex;align-items:center}
+.look-cozy .ov2-head .ov2-add-wrap{display:flex}
+.look-cozy .ov2-head .ov2-add{flex-direction:row;gap:6px;min-height:36px;padding:0 14px;border-radius:999px;font-size:12px}
+.look-cozy .ov2-head .ov2-menu{top:calc(100% + 6px);right:auto;left:0}
+
+/* v201: pills sit under the buttons, inside the left column; no divider row */
+.look-cozy .ov2-head{row-gap:0;padding:28px 32px}
+.look-cozy .ov2-head .ov2-strip{grid-column:auto;border-top:0;padding-top:0;margin-top:2px}
+
+/* ================= v202: Peach plan: a real edit sheet + calmer dock ================= */
+/* Root cause of the jumbled pop-up: its rows were flex items that shrank on top of each other instead of scrolling */
+.app-shell:not(.look-lunar) .dayplan .dpl-sheet.dpl-edsheet>*{flex-shrink:0}
+.app-shell:not(.look-lunar) .dayplan .dpl-scrim{background:color-mix(in srgb,#000 40%,transparent)!important;backdrop-filter:blur(2px);animation:fade-in .18s both!important}
+.app-shell:not(.look-lunar) .dayplan .dpl-sheet.dpl-edsheet{left:0!important;right:0!important;top:auto!important;bottom:0!important;width:auto!important;max-height:90%!important;display:flex;flex-direction:column;gap:18px!important;padding:10px 20px 0!important;border:0!important;border-top:1px solid var(--line)!important;border-radius:28px 28px 0 0!important;background:var(--surface);box-shadow:0 -22px 44px color-mix(in srgb,#000 30%,transparent)!important;overflow-y:auto;overscroll-behavior:contain;animation:peach-up .28s cubic-bezier(.22,.8,.3,1) both!important}
+.dayplan .dpl-edsheet .dpl-sheet-grab{display:block!important;width:42px;height:5px;margin:0 auto 4px;background:color-mix(in srgb,var(--ink) 18%,transparent)}
+.dayplan .dpl-edsheet .dpl-ed-top{margin-top:2px}
+.dayplan .dpl-edsheet .dpl-sheet-kind{display:inline-flex;align-items:center;gap:8px;margin:0;color:var(--muted)}
+.dayplan .dpl-edsheet .dpl-sheet-kind::before{content:"";width:10px;height:10px;border-radius:50%;background:var(--k,var(--accent))}
+.dayplan .dpl-edsheet .dpl-x{width:34px;height:34px;display:grid;place-items:center;border:0;border-radius:50%;background:var(--surface-2);color:var(--muted);font-size:20px;line-height:1;cursor:pointer}
+.dayplan .dpl-edsheet .dpl-x:hover{color:var(--ink);background:color-mix(in srgb,var(--accent) 18%,var(--surface-2))}
+.app-shell .dayplan .dpl-edsheet .dpl-ed-title{min-height:52px!important;font-size:21px;font-weight:700;padding:0 16px;border-radius:16px!important;background:var(--surface-2);border:1.5px solid transparent;box-shadow:none}
+.app-shell .dayplan .dpl-edsheet .dpl-ed-title:focus{border-color:var(--accent);outline:0;background:var(--surface)}
+.dayplan .dpl-edsheet .dpl-ed-block{gap:9px}
+.dayplan .dpl-edsheet .dpl-ed-time{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:10px;align-items:center}
+.dayplan .dpl-edsheet .dpl-ed-time .time-selects{min-width:0;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr) minmax(0,1.05fr);gap:6px}
+.dayplan .dpl-edsheet .time-selects .sel,.dayplan .dpl-edsheet .time-selects select{min-height:44px;padding-left:12px;padding-right:26px;font-size:15px;font-weight:650;border-radius:14px}
+.app-shell .dayplan .dpl-edsheet .dpl-chip-btn{min-height:36px;padding:7px 14px;font-size:13px;font-weight:700}
+.dayplan .dpl-edsheet .dpl-swatches{gap:12px}.dayplan .dpl-edsheet .dpl-swatches button{width:30px;height:30px}
+.dayplan .dpl-edsheet .dpl-swatches button.on{transform:scale(1.12);border-color:var(--surface);box-shadow:0 0 0 2.5px var(--ink)}
+.dayplan .dpl-ed-foot{position:sticky;bottom:0;z-index:2;display:flex;align-items:center;gap:12px;margin:2px -20px 0;padding:14px 20px 18px;background:linear-gradient(to top,var(--surface) 80%,transparent)}
+.dayplan .dpl-del{flex:none;border:0;background:transparent;color:#d6455d;font:inherit;font-size:13.5px;font-weight:700;padding:12px 14px;border-radius:14px;cursor:pointer}
+.dayplan .dpl-del:hover{background:color-mix(in srgb,#d6455d 12%,transparent)}
+.dayplan .dpl-done{flex:1;min-height:48px;border:0;border-radius:999px;background:var(--accent);color:var(--accent-ink);font:inherit;font-size:15px;font-weight:800;cursor:pointer;box-shadow:0 8px 20px color-mix(in srgb,var(--accent) 34%,transparent);transition:transform .15s}
+.dayplan .dpl-done:hover{transform:translateY(-1px)}
+
+/* The remove / delete sheet gets the same footing */
+.app-shell:not(.look-lunar) .dayplan .dpl-sheet:not(.dpl-edsheet){border-radius:28px 28px 0 0!important;padding:10px 20px 20px;gap:14px;box-shadow:0 -22px 44px color-mix(in srgb,#000 30%,transparent)}
+.app-shell:not(.look-lunar) .dayplan .dpl-sheet:not(.dpl-edsheet) .dpl-sbtn{padding:12px 16px;text-align:left;border-radius:16px!important}
+
+/* Dock: breathing room, no collisions at the bottom of the timeline */
+.dayplan .dpl-grid{margin-bottom:18px}
+.dayplan .dpl-foot{margin-top:6px;padding:4px 4px 10px}
+.dayplan .dpl-empty{margin:14px 0 0;text-align:center}
+.dayplan .dpl-smart{display:flex;flex-wrap:wrap;gap:8px}
+.dayplan .dpl-smart .dpl-act{display:inline-flex;flex-direction:row;align-items:baseline;gap:6px;white-space:nowrap}
+.dayplan .dpl-smart .dpl-act small{font-weight:600;opacity:.75}
+/* v202b: time pickers + a shorter sheet */
+.dayplan .dpl-edsheet .dpl-ed-time{grid-template-columns:minmax(0,1fr);gap:8px}
+.dayplan .dpl-edsheet .dpl-ed-time .time-selects{grid-template-columns:minmax(0,1fr) auto minmax(0,1fr) minmax(0,1.1fr);gap:8px;max-width:none}
+.dayplan .dpl-edsheet .dpl-ed-time>.dpl-chip-btn{justify-self:start}
+.dayplan .dpl-edsheet .time-selects .sel{padding:0 12px!important;gap:6px;justify-content:space-between;min-height:46px;width:100%}
+.dayplan .dpl-edsheet .time-selects .sel-value{width:auto!important;min-width:0;overflow:visible;flex:1;text-align:left}
+.app-shell:not(.look-lunar) .dayplan .dpl-sheet.dpl-edsheet{gap:15px!important}
+.dayplan .dpl-edsheet .dpl-ed-block>.dpl-chips:not(.more){flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;margin:0 -20px;padding:2px 20px}
+.dayplan .dpl-edsheet .dpl-ed-block>.dpl-chips:not(.more)::-webkit-scrollbar{display:none}
+.dayplan .dpl-edsheet .dpl-ed-block>.dpl-chips:not(.more) .dpl-chip-btn{flex:none;white-space:nowrap}
+.app-shell:not(.look-lunar) .dayplan .dpl-sheet.dpl-edsheet{max-height:95%!important;gap:14px!important}
+.dayplan .dpl-edsheet .dpl-ed-block:has(.dpl-ed-time){position:relative}
+.dayplan .dpl-edsheet .dpl-ed-time>.dpl-chip-btn{position:absolute;top:-6px;right:0;min-height:28px;padding:3px 12px;font-size:12px}
+
+/* v202c: Peach plan timeline cards: calmer, less bulky */
+.app-shell:not(.look-lunar) .dayplan.peach.peach.peach .dpl-lane .dpl-card.block{border-radius:16px!important;border:1px solid color-mix(in srgb,var(--k) 26%,transparent)!important;background:color-mix(in srgb,var(--k) 15%,var(--surface));padding:8px 12px 8px 20px;box-shadow:none;transition:transform .15s,box-shadow .15s,background .15s}
+.app-shell:not(.look-lunar) .dayplan.peach.peach.peach .dpl-lane .dpl-card.block::before{left:8px;top:9px;bottom:9px;width:4px;border-radius:4px;background:var(--k)}
+.app-shell:not(.look-lunar) .dayplan.peach.peach.peach .dpl-lane .dpl-card.block.tight{border-radius:12px!important;padding:2px 10px 2px 18px}
+.app-shell:not(.look-lunar) .dayplan.peach.peach.peach .dpl-lane .dpl-card.block.tight::before{top:6px;bottom:6px}
+.app-shell:not(.look-lunar) .dayplan .dpl-lane .dpl-card.block:hover{background:color-mix(in srgb,var(--k) 22%,var(--surface));box-shadow:0 6px 16px color-mix(in srgb,var(--k) 22%,transparent)}
+.app-shell:not(.look-lunar) .dayplan .dpl-lane .dpl-card.block:not(.tight) .dpl-body{flex-direction:column;align-items:flex-start;gap:2px}
+.app-shell:not(.look-lunar) .dayplan .dpl-card .dpl-body strong{font-size:14px;font-weight:700;letter-spacing:-.005em}
+.app-shell:not(.look-lunar) .dayplan .dpl-card .dpl-body span{font-size:11.5px;color:var(--muted)}
+.app-shell:not(.look-lunar) .dayplan .dpl-card .t-check{width:22px;height:22px}
+.app-shell:not(.look-lunar) .dayplan .dpl-card.done{opacity:.5}
+.dayplan .dpl-hour span{font-size:10.5px;font-weight:700;opacity:.8}
+.dayplan .dpl-note{font-size:11.5px;text-align:center;opacity:.7}
+.dayplan .dpl-add input{border:1.5px solid var(--line);outline:0;box-shadow:none;transition:border-color .15s,box-shadow .15s}
+.dayplan .dpl-add input:focus,.dayplan .dpl-add input:focus-visible{border-color:var(--accent);outline:0;box-shadow:0 0 0 4px color-mix(in srgb,var(--accent) 18%,transparent)}
+.dayplan .dpl-tools .dpl-ib{background:var(--surface-2);color:var(--ink)}
+.dayplan .dpl-tools .dpl-ib:hover{background:color-mix(in srgb,var(--accent) 22%,var(--surface-2))}
+.app-shell:not(.look-lunar) .dayplan .dpl-lane .dpl-card.block::before{display:block!important}
+
+/* ---------- checklist import: Events / Checklist switch ---------- */
+.ci-kind{display:inline-flex;gap:2px;padding:3px;margin:2px 0 8px;border-radius:999px;background:var(--surface-2);border:1px solid var(--line)}
+.ci-kind button{min-height:30px;padding:0 16px;border:0;border-radius:999px;background:transparent;color:var(--muted);font:inherit;font-size:13px;font-weight:700;cursor:pointer}
+.ci-kind button.on{background:var(--surface);color:var(--ink);box-shadow:0 1px 2px rgba(0,0,0,.08)}
+.ci-modal code{white-space:normal}
+.ci-modal-prev small{font-size:12px}
+
+/* ---------- v204: round close buttons everywhere (no more ovals) ---------- */
+.fo-lib-x,.t-x,.wc-edit button.del,.nt-x,.dpl-x,.delete-task{width:30px;height:30px;min-width:0;min-height:0;padding:0;border-radius:50%;display:inline-grid;place-items:center;line-height:1;flex:none}
+.quiet-button[aria-label^="Close"],.quiet-button[aria-label^="Dismiss"]{width:36px;height:36px;min-width:0;min-height:0;padding:0;border-radius:50%;display:inline-grid;place-items:center;flex:none}
+.icon-button[aria-label^="Close"],.tv-x,.td-actions .icon-button{width:36px;height:36px;min-width:0;min-height:0;aspect-ratio:1;padding:0}
+@media (pointer:coarse){
+  .fo-lib-x,.t-x,.wc-edit button.del,.nt-x,.dpl-x,.delete-task,.quiet-button[aria-label^="Close"],.icon-button[aria-label^="Close"]{width:38px;height:38px}
+}
+
+/* ---------- v204: every dashboard widget lifts smoothly on hover (the lift used to snap because only transform was animated) ---------- */
+.dashboard-grid>.widget,.dashboard-grid .right-column>.widget{transition:transform .3s cubic-bezier(.2,.8,.2,1),translate .22s var(--ease,ease),border-color .22s var(--ease,ease),width .3s cubic-bezier(.2,.8,.2,1),height .3s cubic-bezier(.2,.8,.2,1),box-shadow .22s}
+.dashboard-grid>.widget:not(.editing):hover{translate:0 -3px;border-color:color-mix(in srgb,var(--accent) 45%,var(--line))}
+.dashboard-grid>.widget[data-hs="1"]:not(.editing):hover,.dashboard-grid>.widget[data-ws="1"]:not(.editing):hover{translate:0 -2px}
+.settings-build{margin:10px 0 0;font-size:12px;opacity:.75}
+
+/* ---------- v206: task card (read-only preview) ---------- */
+.tv-back{position:fixed;inset:0;z-index:95;display:grid;place-items:center;padding:20px;background:rgba(36,22,30,.42);backdrop-filter:blur(3px);animation:tv-fade .18s ease both}
+.tv-card{width:min(560px,100%);max-height:min(86vh,740px);display:flex;flex-direction:column;background:var(--surface);color:var(--ink);border:1px solid var(--line);border-radius:28px;box-shadow:0 30px 80px rgba(0,0,0,.26);outline:0;overflow:hidden;animation:tv-rise .28s cubic-bezier(.2,.8,.2,1) both}
+.tv-head{display:flex;align-items:flex-start;gap:14px;padding:24px 24px 14px 26px}
+.tv-check{flex:none;display:grid;place-items:center;width:34px;height:34px;margin-top:2px;padding:0;border-radius:50%;border:2.5px solid var(--accent);background:transparent;color:transparent;cursor:pointer;transition:background .18s,transform .18s}
+.tv-check svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
+.tv-check:hover{background:var(--wash);transform:scale(1.06)}.tv-check.on{background:var(--accent);color:var(--accent-ink)}
+.tv-check.p-urgent,.tv-check.p-high{border-color:var(--accent-text)}.tv-check.p-low{border-color:var(--muted)}
+.tv-title{flex:1;min-width:0}.tv-title small{display:block;font-size:11px;font-weight:800;letter-spacing:.09em;text-transform:uppercase;color:var(--muted)}
+.tv-title h2{margin:3px 0 0;font:600 22px/1.28 var(--head,inherit);overflow-wrap:anywhere}.tv-title h2.done{color:var(--muted);text-decoration:line-through}
+.tv-x{flex:none;width:36px;height:36px}
+.tv-body{flex:1;min-height:0;overflow-y:auto;padding:0 26px 10px;scrollbar-width:thin;scrollbar-color:color-mix(in srgb,var(--accent) 40%,transparent) transparent}
+.tv-chips{display:flex;flex-wrap:wrap;gap:8px;margin:2px 0 6px}
+.tv-chip{display:inline-flex;align-items:center;gap:7px;min-height:30px;padding:0 13px;border-radius:999px;background:var(--surface-2);border:1px solid var(--line);font-size:12.5px;font-weight:600;color:var(--ink)}
+.tv-chip.due{background:var(--wash);border-color:transparent;color:var(--accent-text)}.tv-chip.due.late{background:var(--accent);color:var(--accent-ink)}
+.tv-chip.pri.p-urgent{background:var(--accent);color:var(--accent-ink);border-color:transparent}.tv-chip.pri.p-high{border-color:var(--accent);color:var(--accent-text)}
+.tv-chip.tag i{width:9px;height:9px;border-radius:50%;background:var(--tc)}.tv-chip.quiet{background:transparent;border-style:dashed;color:var(--muted);font-weight:500}
+.tv-sec{margin-top:20px}.tv-sec-head{display:flex;align-items:baseline;justify-content:space-between;margin-bottom:9px}
+.tv-sec-head h3{margin:0;font-size:12px;font-weight:800;letter-spacing:.09em;text-transform:uppercase;color:var(--muted)}.tv-sec-head span{font-size:12.5px;color:var(--muted);font-weight:600}
+.tv-bar{height:7px;border-radius:99px;background:var(--surface-2);border:1px solid var(--line);overflow:hidden;margin-bottom:12px}.tv-bar i{display:block;height:100%;border-radius:99px;background:var(--accent);transition:width .35s cubic-bezier(.2,.8,.2,1)}
+.tv-subs{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:2px}
+.tv-subs li{display:flex;align-items:center;gap:12px;min-height:40px;padding:2px 8px;margin:0 -8px;border-radius:12px;font-size:15px;transition:background .15s}.tv-subs li:hover{background:var(--surface-2)}
+.tv-subs li span{flex:1;min-width:0;overflow-wrap:anywhere}.tv-subs li.done span{color:var(--muted);text-decoration:line-through}
+.tv-notes{padding:14px 16px;border-radius:16px;background:var(--surface-2);border:1px solid var(--line);font-size:15px;line-height:1.6;max-height:min(34vh,300px);overflow-y:auto;scrollbar-width:thin;overflow-wrap:anywhere}
+.tv-notes p{margin:0 0 10px}.tv-notes p:last-child{margin:0}.tv-notes a{color:var(--accent-text);font-weight:600;text-decoration:underline;text-underline-offset:3px}
+.tv-event{display:flex;align-items:center;gap:12px;padding:12px 14px;border-radius:16px;background:var(--surface-2);border:1px solid var(--line)}
+.tv-event-dot{flex:none;width:10px;height:10px;border-radius:50%;background:var(--accent)}.tv-event-tx{flex:1;min-width:0;display:flex;flex-direction:column}.tv-event-tx strong{font-size:14.5px;overflow-wrap:anywhere}.tv-event-tx small{font-size:12.5px;color:var(--muted)}
+.tv-empty{margin:22px 0 4px;color:var(--muted);font-size:14px}
+.tv-foot{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:14px 22px 18px;border-top:1px solid var(--line)}
+.tv-foot-main{display:inline-flex;gap:10px}.tv-del{color:var(--muted)}.tv-del.armed{color:var(--accent-text);font-weight:800}
+@keyframes tv-fade{from{opacity:0}to{opacity:1}}@keyframes tv-rise{from{opacity:0;transform:translateY(14px) scale(.985)}to{opacity:1;transform:none}}@keyframes tv-sheet{from{transform:translateY(100%)}to{transform:none}}
+@media (max-width:640px){
+  .tv-back{place-items:end center;padding:0}
+  .tv-card{width:100%;max-height:92vh;border-radius:26px 26px 0 0;animation:tv-sheet .3s cubic-bezier(.2,.8,.2,1) both}
+  .tv-head{padding:20px 18px 12px}.tv-body{padding:0 18px 8px}.tv-foot{padding:12px 16px calc(14px + env(safe-area-inset-bottom));flex-wrap:wrap}.tv-foot-main{flex:1;justify-content:flex-end}
+  .tv-foot-main .outline-button,.tv-foot-main .primary-button{flex:1;min-height:46px}.tv-subs li{min-height:46px}
+}
+@media (prefers-reduced-motion:reduce){.tv-back,.tv-card{animation:none}}
+
+/* ---------- v206: edit panel: one header bar, no second scrollbar next to the page's ---------- */
+.t-detail{scrollbar-width:none;-ms-overflow-style:none}.t-detail::-webkit-scrollbar{display:none}
+.t-detail-top{position:sticky;top:-24px;z-index:3;margin:-24px -26px 8px;padding:16px 26px 12px;background:var(--surface);border-bottom:1px solid var(--line)}
+.td-kicker{font-size:11px;font-weight:800;letter-spacing:.09em;text-transform:uppercase;color:var(--muted)}
+.td-actions{display:inline-flex;align-items:center;gap:8px}.td-prev{min-height:34px;padding:0 14px;font-size:13px}
+.t-detail .t-title-input{border-bottom:0;padding:10px 0 4px;margin-top:6px}
+.ci-check{display:flex;align-items:center;gap:8px;margin:2px 0 10px;font-size:13px;font-weight:600;cursor:pointer}.ci-check input{width:16px;height:16px;accent-color:var(--accent)}.ci-check small{font-weight:400}
+
+/* ---------- v207: heading = greeting | Today's tasks | mini calendar ---------- */
+.look-cozy .ov2-head{grid-template-columns:minmax(0,1fr) minmax(290px,.78fr) 288px;grid-template-areas:"left tasks cal";align-items:stretch}
+.look-cozy .ov2-left{grid-area:left;justify-content:center}
+.look-cozy .ov2-head>.ov2-tasks{grid-area:tasks}
+.look-cozy .ov2-head>.ov2-cal{grid-area:cal}
+.look-cozy .ov2-tasks.panel{display:flex;flex-direction:column;gap:10px;min-width:0;max-height:440px;padding:16px 16px 12px;border-radius:22px;border:1px solid color-mix(in srgb,var(--accent) 22%,var(--line));background:color-mix(in srgb,var(--surface) 80%,transparent);box-shadow:none;backdrop-filter:blur(6px)}
+.look-cozy .ov2-tasks .panel-heading{margin:0;align-items:center}.look-cozy .ov2-tasks .panel-heading h2{font-size:15.5px}.look-cozy .ov2-tasks .panel-heading p{display:none}
+.look-cozy .ov2-tasks .add-task-form{gap:8px;margin:0}.look-cozy .ov2-tasks .add-task-form input{min-height:40px;font-size:14px}.look-cozy .ov2-tasks .add-button{min-height:40px;padding:0 14px;font-size:13px}
+.look-cozy .ov2-tasks .task-list{flex:1;min-height:0;max-height:none;overflow-y:auto;scrollbar-width:thin;scrollbar-color:color-mix(in srgb,var(--accent) 40%,transparent) transparent}
+.look-cozy .ov2-tasks .task-more{align-self:flex-start;margin-top:2px}
+@media(max-width:1240px){.look-cozy .ov2-head{grid-template-columns:minmax(0,1fr) 288px;grid-template-areas:"left left" "tasks cal"}}
+@media(max-width:900px){.look-cozy .ov2-head{grid-template-columns:1fr;grid-template-areas:"left" "tasks" "cal"}.look-cozy .ov2-cal{max-width:none}.look-cozy .ov2-tasks.panel{max-height:none}}
+.look-cozy .ov2-tasks .add-task-form{flex-wrap:nowrap;align-items:center}.look-cozy .ov2-tasks .add-task-form input{flex:1;min-width:0}.look-cozy .ov2-tasks .add-plus{display:none}.look-cozy .ov2-tasks .add-button{flex:none;white-space:nowrap}
+
+/* ---------- v208: Day and Agenda are one view: the day's timeline beside the agenda, both the same height, both following Compact / Default / Roomy ---------- */
+.panel.cal-big.cal-big-day{max-width:none;padding:14px}
+.cal-dayboard{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(290px,1fr);gap:18px;align-items:start}
+.cal-dayboard-grid{min-width:0;border:1px solid var(--line);border-radius:18px;overflow:hidden;background:var(--surface)}
+.cal-dayboard-grid .tg-scroll{max-height:none}
+.cal-dayboard-agenda{display:flex;flex-direction:column;min-width:0;height:var(--gh);border:1px solid var(--line);border-radius:18px;background:var(--surface);overflow:hidden}
+.cal-dayboard-agenda .cda-head{flex:none;display:flex;align-items:baseline;justify-content:space-between;gap:10px;padding:14px 18px 10px;border-bottom:1px solid var(--line)}
+.cal-dayboard-agenda .cda-head strong{font:600 15px var(--head,inherit)}.cal-dayboard-agenda .cda-head span{font-size:12px}
+.cal-dayboard-agenda .agenda-list{flex:1;min-height:0;overflow-y:auto;padding:8px 10px 12px;scrollbar-width:thin;scrollbar-color:color-mix(in srgb,var(--accent) 40%,transparent) transparent}
+.cal-dayboard-agenda .agenda-row{min-height:calc(var(--hp) * .95)}
+@media (max-width:980px){.cal-dayboard{grid-template-columns:1fr}.cal-dayboard-agenda{height:auto;max-height:min(70vh,calc(var(--gh)))}}
+.cal-dayboard-agenda .agenda-items{flex-wrap:nowrap;align-items:stretch;justify-content:center}
+.cal-dayboard-agenda .agenda-row{align-items:center}
+
+/* Day view: agenda can fold away to a slim rail on the right */
+.cal-dayboard.agenda-closed{grid-template-columns:minmax(0,1fr) 44px}
+.cal-dayboard-agenda .cda-head>div{display:flex;align-items:baseline;gap:10px;min-width:0;flex-wrap:wrap}
+.cda-toggle{flex:none;display:grid;place-items:center;width:30px;height:30px;min-height:0;padding:0;border-radius:50%;border:1px solid var(--line);background:var(--surface-2);color:var(--ink);cursor:pointer}
+.cda-toggle:hover{background:var(--wash);color:var(--accent-text)}
+.cda-rail{height:var(--gh);display:flex;flex-direction:column;align-items:center;justify-content:flex-start;gap:14px;padding:14px 0;min-height:0;border:1px solid var(--line);border-radius:18px;background:var(--surface);color:var(--ink);cursor:pointer;font:600 13px var(--head,inherit)}
+.cda-rail span{writing-mode:vertical-rl;letter-spacing:.06em}
+.cda-rail:hover{background:var(--wash);color:var(--accent-text);border-color:var(--accent)}
+@media (max-width:980px){.cal-dayboard.agenda-closed{grid-template-columns:1fr}.cda-rail{height:auto;flex-direction:row;justify-content:center;padding:10px 14px}.cda-rail span{writing-mode:horizontal-tb}.cda-rail svg{transform:rotate(-90deg)}.cal-dayboard-agenda .cda-toggle svg{transform:rotate(90deg)}}
+
+/* Tasks: removable lists (sidebar) */
+.t-side nav .t-listrow{display:flex;align-items:center;gap:2px}
+.t-side nav .t-listrow>button:first-child{flex:1;min-width:0}
+.t-side nav .t-listrow .t-listx{flex:none;justify-content:center;min-height:0;padding:4px 8px;font-size:15px;line-height:1;color:var(--muted);opacity:0;border-radius:999px}
+.t-side nav .t-listrow:hover .t-listx,.t-side nav .t-listrow .t-listx:focus-visible,.t-side nav .t-listrow .t-listx.armed{opacity:1}
+.t-side nav .t-listrow .t-listx.armed{background:#fde4e1;color:#a4281f;font-size:12px;font-weight:600}
+@media(hover:none){.t-side nav .t-listrow .t-listx{opacity:.55}}
+
+/* Tasks on phones: one slim scrolling chip row instead of a wall of buttons, so your tasks are the first thing you see */
+@media(max-width:720px){
+  .app-shell .tasks-shell{gap:10px}
+  .app-shell .t-side{display:flex;flex-direction:row;align-items:center;gap:6px;overflow-x:auto;flex-wrap:nowrap;padding:2px 2px 6px;margin:0 -2px;background:none;border:0;border-radius:0;box-shadow:none;scrollbar-width:none;scroll-snap-type:x proximity}
+  .app-shell .t-side::-webkit-scrollbar{display:none}
+  .app-shell .t-side nav{display:contents}
+  .app-shell .t-side-head,.app-shell .t-newlist,.app-shell .t-listx{display:none}
+  .app-shell .t-side .t-listrow{display:contents}
+  .app-shell .t-side button{flex:none;white-space:nowrap;scroll-snap-align:start;min-height:38px;padding:6px 13px;border-radius:999px;border:1px solid var(--line);background:var(--surface);gap:7px}
+  .app-shell .t-side button.active{background:var(--accent);border-color:var(--accent);color:var(--accent-ink,#fff)}
+  .app-shell .t-side button.active em{color:inherit;opacity:.85}
+  .app-shell .t-head{gap:10px;align-items:stretch}
+  .app-shell .t-head>div:first-child{display:flex;align-items:baseline;gap:10px;flex-wrap:wrap;width:100%}
+  .app-shell .t-head h1{font-size:24px}
+  .app-shell .t-tools{width:100%;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:8px}
+  .app-shell .t-search{width:100%;min-width:0;grid-column:1/-1}
+  .app-shell .t-tools .sel{min-width:0;width:100%}
+  .app-shell .t-compose .t-quick{gap:8px}
+  .app-shell .t-parse{display:none}
+  .app-shell .t-compose-bar{justify-content:flex-start}
+  .app-shell .t-groups,.app-shell .t-done{padding:4px 12px 10px;border-radius:20px}
+  .app-shell .t-group-title{padding-top:12px}
+  .app-shell .t-row{padding:13px 4px;gap:12px;align-items:center}
+  .app-shell .t-check{width:26px;height:26px;flex:none}
+  .app-shell .t-title{font-size:16px;line-height:1.3}
+  .app-shell .t-meta{gap:5px;margin-top:4px}
+  .app-shell .t-row-del{opacity:.5}
+  .app-shell .t-board{grid-auto-columns:minmax(84%,1fr)}
+}
+
+/* Reminders + Learn tabs in the quick panel */
+.topbar-actions .nt-bell{display:inline-flex;align-items:center;justify-content:center;width:38px;height:38px;border-radius:50%;border-color:transparent;background:transparent}
+.qtabs button{white-space:nowrap}
+.rm{display:flex;flex-direction:column;gap:10px;padding-top:12px}
+.rm-field input{width:100%;box-sizing:border-box;min-height:44px;padding:8px 14px;border-radius:14px;font-size:15px}
+.rm-chips{display:flex;flex-wrap:wrap;gap:6px}
+.rm-chips button{min-height:36px;padding:6px 12px;border-radius:999px;border:1px solid var(--line);background:var(--surface-2);color:var(--ink);font-weight:600;font-size:13px;cursor:pointer}
+.rm-chips button:hover:not(:disabled),.rm-chips button.on{background:var(--accent);border-color:var(--accent);color:var(--accent-ink,#fff)}
+.rm-chips button:disabled{opacity:.45;cursor:default}
+.rm-custom{display:flex;gap:8px}.rm-custom input{flex:1;min-width:0;min-height:40px;border-radius:12px;padding:6px 10px}
+.rm-head{display:flex;justify-content:space-between;align-items:center;font-size:10.5px;font-weight:800;letter-spacing:.09em;text-transform:uppercase;color:var(--muted);margin-top:4px}.rm-head em{font-style:normal;letter-spacing:0;text-transform:none;font-weight:600}
+.rm-empty{font-size:13px;margin:0}
+.rm-list{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:6px}
+.rm-list li{display:flex;align-items:center;gap:10px;padding:10px 12px;border-radius:14px;background:var(--surface-2)}
+.rm-list li div{flex:1;min-width:0;display:flex;flex-direction:column}.rm-list li strong{font-size:14px;overflow-wrap:anywhere}.rm-list li small{color:var(--muted);font-size:12px}
+.rm-list li button{flex:none;width:32px;height:32px;min-height:0;padding:0;border:0;border-radius:50%;background:transparent;color:var(--muted);font-size:18px;cursor:pointer}.rm-list li button:hover{background:var(--wash);color:var(--accent-text)}
+.rm-list.done li{opacity:.7}
+.lr{display:flex;flex-direction:column;gap:12px;padding-top:12px}
+.lr-card{display:flex;flex-direction:column;gap:8px;padding:14px;border-radius:18px;background:var(--surface-2)}
+.lr-card textarea{width:100%;box-sizing:border-box;border-radius:12px;padding:10px 12px;font:inherit;font-size:15px;resize:vertical}
+.lr-q{margin:0;font:700 15px/1.3 var(--head,inherit)}
+.lr-row{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.lr-reveal{padding:12px;border-radius:14px;background:var(--wash);display:flex;flex-direction:column;gap:10px}.lr-reveal b{font-weight:600;overflow-wrap:anywhere}
+.lr-quiz{align-self:flex-start;margin-top:4px}
+
+/* Pop-ups: visible drag grip (desktop). On phones the quick panel is a sheet with its own swipe handle. */
+.pop-grip{flex:none;display:grid;grid-template-columns:repeat(2,4px);grid-auto-rows:4px;gap:3px;align-content:center;padding:6px 4px;margin-right:2px;cursor:grab;opacity:.45;transition:opacity .15s}
+.pop-grip i{width:4px;height:4px;border-radius:50%;background:var(--muted)}
+.dpl-top.movable:hover .pop-grip,.quick-pop-head:hover .pop-grip,.pop-grip:hover{opacity:.9}
+.moving .pop-grip,.moving .quick-pop-head{cursor:grabbing}
+.quick-pop.moving{animation:none!important;transition:none}
+.quick-pop-head{cursor:grab}
+@media(max-width:700px){.pop-grip{display:none}.dpl-top.movable{cursor:auto}}
+.dpl-top.movable{padding-left:8px!important}
+
+/* Mini Peach plan: keep everything inside the card, let long text truncate instead of pushing the layout */
+.dayplan.peach.mini{box-sizing:border-box;overflow:hidden;min-width:0}
+.mini .dpl-top{flex-wrap:nowrap;gap:8px;min-width:0}
+.mini .dpl-brand{flex:1;min-width:0}.mini .dpl-brand>div{min-width:0}
+.mini .dpl-brand strong{display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.mini .dpl-brand small{display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.mini .dpl-hbtns{flex:none;gap:2px}.mini .dpl-hbtns .dpl-ib{width:28px;height:28px}
+.mini .dpl-ring{flex:none}
+.mini .dpl-mini-now{min-width:0;flex-wrap:nowrap}
+.mini .dpl-mini-now strong{display:block;flex:1 1 auto;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.mini .dpl-mini-now small{flex:none;white-space:nowrap}
+.mini .dpl-mini-row{min-width:0}
+.mini .dpl-mini-time{min-width:0;width:54px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.mini .dpl-mini-t{display:block;flex:1;min-width:0;overflow:hidden}
+.mini .dpl-mini-t strong{display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.mini .dpl-add.mini{min-width:0}.mini .dpl-add.mini input{min-width:0;flex:1}
+.mini .dpl-empty{margin:4px 2px;overflow-wrap:anywhere}
+.mini .dpl-more{align-self:flex-start}
+.mini .dpl-undo{min-width:0}.mini .dpl-undo span{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+
+/* Peach talk: softer look, a nicer "you" bubble, calmer option reveal */
+.pc-msg{max-width:84%;padding:10px 14px;border-radius:18px;line-height:1.5}
+.pc-msg.peach{background:color-mix(in srgb,var(--accent) 7%,var(--surface-2));border:1px solid color-mix(in srgb,var(--accent) 12%,transparent);border-bottom-left-radius:6px}
+.pc-msg.me{max-width:78%;background:linear-gradient(145deg,color-mix(in srgb,var(--accent) 92%,#fff),var(--accent));color:var(--accent-ink,#fff);font-weight:500;border-radius:18px 18px 6px 18px;box-shadow:0 3px 10px color-mix(in srgb,var(--accent) 28%,transparent);white-space:pre-wrap}
+.pc-msg.me+.pc-msg.me{border-top-right-radius:8px;margin-top:-3px}
+.pc-choices{animation:pcSoft .45s var(--ease,ease) .15s backwards}
+@keyframes pcSoft{from{opacity:0;transform:translateY(6px)}}
+.pc-choices button{min-height:38px}
+.pc-choices button:last-child:not(:only-child){border-style:dashed}
+.pc-typing{padding:12px 14px}
+@media(prefers-reduced-motion:reduce){.pc-choices{animation:none}}
+
+/* Trackers: "My order" arrows (drag still works on desktop; these work everywhere, incl. phones) */
+.tkx-card:has(>.tkx-move){padding-top:34px}
+.tkx-move{position:absolute;top:6px;right:10px;display:flex;gap:2px}
+.tkx-move button{width:28px;height:24px;min-height:0;padding:0;border:0;border-radius:8px;background:var(--surface-2);color:var(--muted);font-size:16px;line-height:1;cursor:pointer}
+.tkx-move button:hover:not(:disabled){background:var(--wash);color:var(--accent-text)}.tkx-move button:disabled{opacity:.3;cursor:default}
+@media(hover:hover){.tkx-move{opacity:0;transition:opacity .15s}.tkx-card:hover .tkx-move,.tkx-card:focus-within .tkx-move{opacity:1}.tkx-card:has(>.tkx-move){padding-top:16px}}
+@media(pointer:coarse){.tkx-move button{width:36px;height:30px}.tkx-card:has(>.tkx-move){padding-top:40px}}
+
+/* Documents: tighter spacing between the tab bar, the folder rail and the note list */
+.notes-page{gap:12px}.notes-shell{gap:14px}.n-main{gap:12px}.n-split{gap:12px}
+
+/* Peach plan: easier remove (x), small events, side-by-side events */
+.dayplan.peach .dpl-rmbtn{position:relative;width:28px;height:28px;opacity:.55}
+.dayplan.peach .dpl-rmbtn::after{content:"";position:absolute;inset:-6px}
+.dayplan.peach .dpl-rmbtn svg{width:13px;height:13px;stroke-width:2}
+.dayplan.peach .dpl-rmbtn:hover,.dayplan.peach .dpl-rmbtn:focus-visible{opacity:1}
+.dayplan.peach .dpl-card.block.tight .dpl-rmbtn{width:24px;height:24px}
+@media(pointer:coarse){.dayplan.peach .dpl-rmbtn{width:34px;height:34px;opacity:.75}.dayplan.peach .dpl-card.block.tight .dpl-rmbtn{width:30px;height:30px}}
+/* side by side: the x floats in the corner so it never squeezes the title, and a card with a neighbour keeps its text readable */
+.dayplan.peach .dpl-card.block.multi{min-width:0;overflow:hidden}
+.dayplan.peach .dpl-card.block.multi .dpl-rmbtn{position:absolute;top:2px;right:2px;align-self:auto;background:color-mix(in srgb,var(--surface) 82%,transparent);z-index:2}
+.dayplan.peach .dpl-card.block.multi .dpl-body{min-width:0;padding-right:20px}
+.dayplan.peach .dpl-card.block.multi .dpl-body strong{overflow:hidden;text-overflow:ellipsis}
+.dayplan.peach .dpl-card.block.narrow .dpl-body span em{display:none}
+.dayplan.peach .dpl-card.block.narrow .t-check{width:15px;height:15px}
+/* very short events: one slim line, time hidden (it is in the tooltip and the editor) */
+.dayplan.peach .dpl-card.block.tiny{padding-top:0;padding-bottom:0;gap:6px}
+.dayplan.peach .dpl-card.block.tiny .dpl-body span{display:none}
+.dayplan.peach .dpl-card.block.tiny .dpl-body strong{font-size:calc(12px*var(--fs,1));line-height:1.1}
+.dayplan.peach .dpl-card.block.tiny .t-check{width:15px;height:15px}
