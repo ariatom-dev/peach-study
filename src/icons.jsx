@@ -19,6 +19,8 @@ const PATHS = {
   verified: <><circle cx="12" cy="12" r="9" /><path d="M8.5 12.2l2.3 2.3 4.7-4.8" /></>,
   expand: <><path d="M15 4h5v5" /><path d="M20 4l-6 6" /><path d="M9 20H4v-5" /><path d="M4 20l6-6" /></>,
   external: <><path d="M7 17L17 7" /><path d="M9 7h8v8" /></>,
+  spark: <path d="M12 3l2.1 6.4L20.5 11.5l-6.4 2.1L12 20l-2.1-6.4L3.5 11.5l6.4-2.1z" />,
+  refresh: <><path d="M20 11a8 8 0 00-14.6-4.5" /><path d="M4 4v4h4" /><path d="M4 13a8 8 0 0014.6 4.5" /><path d="M20 20v-4h-4" /></>,
 };
 
 export default function Icon({ name, size = 20, className = '' }) {

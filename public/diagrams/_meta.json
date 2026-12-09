@@ -1,0 +1,149 @@
+{
+  "wiggers-diagram": {
+    "path": "/diagrams/wiggers-diagram.png",
+    "commonsUrl": "https://commons.wikimedia.org/wiki/File:Wiggers_Diagram_2.svg",
+    "artist": "adh30 revised work by DanielChangMD who revised original work of DestinyQx; Redrawn as SVG by xavax",
+    "license": "CC BY-SA 4.0",
+    "bytes": 169251
+  },
+  "alveolus": {
+    "path": "/diagrams/alveolus.png",
+    "commonsUrl": "https://commons.wikimedia.org/wiki/File:An_annotated_diagram_of_an_alveolus.svg",
+    "artist": "Katherinebutler1331",
+    "license": "CC BY-SA 4.0",
+    "bytes": 210454
+  },
+  "nephron": {
+    "path": "/diagrams/nephron.png",
+    "commonsUrl": "https://commons.wikimedia.org/wiki/File:Kidney_Nephron.svg",
+    "artist": "Artwork by Holly Fischer",
+    "license": "CC BY 3.0",
+    "bytes": 378048
+  },
+  "sarcomere": {
+    "path": "/diagrams/sarcomere.png",
+    "commonsUrl": "https://commons.wikimedia.org/wiki/File:Sarcomere_diagram.svg",
+    "artist": "SlothMcCarty",
+    "license": "CC BY-SA 3.0",
+    "bytes": 26957
+  },
+  "action-potential": {
+    "path": "/diagrams/action-potential.png",
+    "commonsUrl": "https://commons.wikimedia.org/wiki/File:Action_potential.svg",
+    "artist": "Original by en:User:Chris 73 , updated by en:User:Diberri , converted to SVG by tiZom",
+    "license": "CC BY-SA 3.0",
+    "bytes": 78881
+  },
+  "glycolysis": {
+    "path": "/diagrams/glycolysis.png",
+    "commonsUrl": "https://commons.wikimedia.org/wiki/File:Glycolysis.svg",
+    "artist": "W YassineMrabet Talk ✉ This W3C-unspecified vector image was created with Inkscape .",
+    "license": "CC BY-SA 3.0",
+    "bytes": 251193
+  },
+  "citric-acid-cycle": {
+    "path": "/diagrams/citric-acid-cycle.png",
+    "commonsUrl": "https://commons.wikimedia.org/wiki/File:Citric_acid_cycle_with_aconitate_2.svg",
+    "artist": "Narayanese , WikiUserPedia , YassineMrabet , TotoBaggins",
+    "license": "CC BY-SA 3.0",
+    "bytes": 414644
+  },
+  "etc": {
+    "path": "/diagrams/etc.png",
+    "commonsUrl": "https://commons.wikimedia.org/wiki/File:Mitochondrial_electron_transport_chain%E2%80%94Etc4.svg",
+    "artist": "Fvasconcellos",
+    "license": "Public domain",
+    "bytes": 407543
+  },
+  "activation-energy": {
+    "path": "/diagrams/activation-energy.png",
+    "commonsUrl": "https://commons.wikimedia.org/wiki/File:Activation2_updated.svg",
+    "artist": "Originally uploaded by Jerry Crimson Mann , vectorized by Tutmosis , corrected by Fvasconcellos",
+    "license": "CC BY-SA 3.0",
+    "bytes": 124305
+  },
+  "protein-structure": {
+    "path": "/diagrams/protein-structure.png",
+    "commonsUrl": "https://commons.wikimedia.org/wiki/File:Main_protein_structure_levels_en.svg",
+    "artist": "LadyofHats",
+    "license": "Public domain",
+    "bytes": 779096
+  },
+  "solar-system": {
+    "path": "/diagrams/solar-system.png",
+    "commonsUrl": "https://commons.wikimedia.org/wiki/File:Planets2013.svg",
+    "artist": "WP",
+    "license": "CC BY-SA 3.0",
+    "bytes": 575378
+  },
+  "hr-diagram": {
+    "path": "/diagrams/hr-diagram.png",
+    "commonsUrl": "https://commons.wikimedia.org/wiki/File:HRDiagram.png",
+    "artist": "Richard Powell",
+    "license": "CC BY-SA 2.5",
+    "bytes": 19148
+  },
+  "exoplanet-transit": {
+    "path": "/diagrams/exoplanet-transit.jpg",
+    "commonsUrl": "https://commons.wikimedia.org/wiki/File:Theoretical_Transiting_Exoplanet_Light_Curve.jpg",
+    "artist": "John Asher Johnson",
+    "license": "CC BY 4.0",
+    "bytes": 53613
+  },
+  "jwst-deep-field": {
+    "path": "/diagrams/jwst-deep-field.jpg",
+    "commonsUrl": "https://commons.wikimedia.org/wiki/File:Webb%27s_First_Deep_Field.jpg",
+    "artist": "NASA, ESA, CSA, and STScI",
+    "license": "Public domain",
+    "bytes": 244201
+  },
+  "jtb-venn": {
+    "path": "/diagrams/jtb-venn.png",
+    "commonsUrl": "https://commons.wikimedia.org/wiki/File:Justified_true_belief.png",
+    "artist": "Phlsph7",
+    "license": "CC BY-SA 4.0",
+    "bytes": 48635
+  },
+  "plato-cave": {
+    "path": "/diagrams/plato-cave.jpg",
+    "commonsUrl": "https://commons.wikimedia.org/wiki/File:Plato%27s_Allegory_of_the_Cave_B%2BW_clear.jpg",
+    "artist": "JohnD'Alembert",
+    "license": "CC BY-SA 4.0",
+    "bytes": 218070
+  },
+  "michaelis-menten": {
+    "path": "/diagrams/michaelis-menten.png",
+    "commonsUrl": "https://commons.wikimedia.org/wiki/File:Michaelis_Menten_curve_2.svg",
+    "artist": "Thomas Shafee",
+    "license": "CC BY 4.0",
+    "bytes": 27392
+  },
+  "oxyhemoglobin": {
+    "path": "/diagrams/oxyhemoglobin.png",
+    "commonsUrl": "https://commons.wikimedia.org/wiki/File:Oxygen-Haemoglobin_dissociation_curves.svg",
+    "artist": "Peter Southwood",
+    "license": "CC0",
+    "bytes": 172859
+  },
+  "m87-black-hole": {
+    "path": "/diagrams/m87-black-hole.jpg",
+    "commonsUrl": "https://commons.wikimedia.org/wiki/File:Black_hole_-_Messier_87_crop_max_res.jpg",
+    "artist": "Event Horizon Telescope , uploader cropped and converted TIF to JPG",
+    "license": "CC BY 4.0",
+    "bytes": 36895
+  },
+  "descartes-dualism": {
+    "path": "/diagrams/descartes-dualism.gif",
+    "commonsUrl": "https://commons.wikimedia.org/wiki/File:Descartes_mind_and_body.gif",
+    "artist": "René Descartes",
+    "license": "Public domain",
+    "bytes": 69727
+  },
+  "trolley-problem": {
+    "path": "/diagrams/trolley-problem.png",
+    "commonsUrl": "https://commons.wikimedia.org/wiki/File:Trolley_problem.svg",
+    "artist": "Cmglee",
+    "license": "CC BY-SA 3.0",
+    "bytes": 193101
+  }
+}
