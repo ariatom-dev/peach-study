@@ -15,6 +15,10 @@ const PATHS = {
   trash: <><path d="M5 7h14" /><path d="M9 7V4.5h6V7" /><path d="M7 7l1 13h8l1-13" /></>,
   user: <><circle cx="12" cy="8.5" r="3.5" /><path d="M5 20c.8-3.6 3.6-5.5 7-5.5s6.2 1.9 7 5.5" /></>,
   monitor: <><rect x="3.5" y="5" width="17" height="11" rx="1.5" /><path d="M9 20h6M12 16v4" /></>,
+  academia: <><path d="M3 6.5C3 5.4 3.9 4.5 5 4.5h4.5c1.4 0 2.5 1.1 2.5 2.5v12.5c0-1.1-.9-2-2-2H5a2 2 0 00-2 2V6.5z" /><path d="M21 6.5c0-1.1-.9-2-2-2h-4.5c-1.4 0-2.5 1.1-2.5 2.5v12.5c0-1.1.9-2 2-2H19a2 2 0 012 2V6.5z" /></>,
+  verified: <><circle cx="12" cy="12" r="9" /><path d="M8.5 12.2l2.3 2.3 4.7-4.8" /></>,
+  expand: <><path d="M15 4h5v5" /><path d="M20 4l-6 6" /><path d="M9 20H4v-5" /><path d="M4 20l6-6" /></>,
+  external: <><path d="M7 17L17 7" /><path d="M9 7h8v8" /></>,
 };
 
 export default function Icon({ name, size = 20, className = '' }) {

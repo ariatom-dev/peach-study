@@ -6,6 +6,7 @@ import { useCloud } from './cloud.js';
 import { parseTerms } from './parse.js';
 import { newId, normalizeDecks } from './data.js';
 import Study from './Study.jsx';
+import Academia from './Academia.jsx';
 
 const LOCAL_KEY = 'peach-study-deck';
 const EXAMPLE = `Cell membrane: Controls what enters and leaves the cell.
@@ -41,7 +42,7 @@ export default function App() {
 
   const cloud = useCloud({ decks, setDecks, readLocal: readLocalDecks, notify });
 
-  const createDeck = (title, cards) => {
+  const createDeck = (title, cards, redirect = true) => {
     const deck = {
       id: newId(),
       title: title.trim() || 'Untitled study set',
@@ -49,8 +50,8 @@ export default function App() {
       createdAt: new Date().toISOString(),
     };
     setDecks((prev) => [deck, ...prev]);
-    notify(`Created “${deck.title}” with ${cards.length} terms.`);
-    go('/');
+    notify(`Saved “${deck.title}” (${cards.length} terms) to Library.`);
+    if (redirect) go('/');
   };
 
   const removeDeck = (id) => {
@@ -82,13 +83,21 @@ export default function App() {
 
   const activeDeck = route.name === 'study' ? decks.find((d) => d.id === route.id) : null;
 
-  useEffect(() => { window.scrollTo(0, 0); }, [route.name, route.id]);
+  useEffect(() => { window.scrollTo(0, 0); }, [route.name, route.id, route.areaId, route.subId]);
 
   return (
     <div className="app-shell">
       <Nav route={route} go={go} theme={theme} />
       <main className="main">
         {route.name === 'library' && <Library decks={decks} go={go} onDelete={removeDeck} syncing={cloud.busy} />}
+        {route.name === 'academia' && (
+          <Academia
+            areaId={route.areaId}
+            subId={route.subId}
+            go={go}
+            onSaveDeck={(title, cards) => createDeck(title, cards, false)}
+          />
+        )}
         {route.name === 'create' && <Create onCreate={createDeck} go={go} />}
         {route.name === 'settings' && <Settings theme={theme} cloud={cloud} onExport={exportData} />}
         {route.name === 'study' && (activeDeck
@@ -105,6 +114,7 @@ export default function App() {
 function Nav({ route, go, theme }) {
   const items = [
     { key: 'library', label: 'Library', icon: 'library', path: '/' },
+    { key: 'academia', label: 'Academia', icon: 'academia', path: '/academia' },
     { key: 'create', label: 'Add', icon: 'plus', path: '/create' },
     { key: 'settings', label: 'Settings', icon: 'sliders', path: '/settings' },
   ];
